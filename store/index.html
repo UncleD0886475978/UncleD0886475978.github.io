@@ -1629,6 +1629,10 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
 .ship-progress i{display:block;height:100%;background:var(--primary,#0a7a5c)}
 .ship-note,.discount-note{font-size:13px;color:var(--muted-foreground);margin:6px 0}
 .discount-note{color:var(--gold)}
+.promo-row{display:flex;gap:8px;margin:14px 0 4px}.promo-row input{flex:1;min-width:0;background:transparent;border:1px solid var(--border);color:var(--foreground);padding:11px;border-radius:4px;text-transform:uppercase}.promo-row button{background:transparent;color:var(--gold);border:1px solid var(--gold);padding:11px 16px;font-weight:700;cursor:pointer;border-radius:4px}
+.promo-msg{font-size:13px;margin:6px 0;color:var(--muted-foreground)}.promo-msg.ok{color:var(--gold)}
+.bag-line{display:flex;justify-content:space-between;font-size:15px;padding:5px 0}.bag-line.discount{color:var(--gold)}
+.bag-total{border-top:1px solid var(--border);margin-top:8px}
 #cart-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--card);color:var(--foreground);border:1px solid var(--gold);padding:12px 20px;border-radius:8px;z-index:80;transition:transform .3s;font-size:14px}
 #cart-toast.show{transform:translateX(-50%)}
 @media(max-width:600px){
@@ -1676,7 +1680,7 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
 <section id="featured" class="section featured-section">
 <div class="section-header"><div><div class="eyebrow">GOOD ENERGY. GREAT EVERYDAY PIECES.</div><h2 id="feat-title">Made with meaning.</h2></div>
 <div class="collection-filter" id="filters"></div></div>
-<p class="preview-note">A first look at what’s coming. Pick your size and colors, tap Buy Now, and check out on Shopify. <span id="count-note"></span></p>
+<p class="preview-note">A first look at what’s coming. Pick your size and colors, tap Buy Now, and check out securely right here. <span id="count-note"></span></p>
 <div class="product-grid" id="grid"></div>
 <div id="empty"></div>
 </section>
@@ -1733,7 +1737,7 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
 <div id="cart-toast" role="status"></div>
 <div class="scrim" id="scrim" onclick="closeSheets()"></div>
 <aside class="sheet" id="menu-sheet"><button class="close-x" onclick="closeSheets()" aria-label="Close">Close</button><h2>Hopes &amp; Dreamz</h2><p class="sheet-desc">Faith · Family · Future</p><nav class="mobile-nav" id="mobilenav"></nav></aside>
-<aside class="sheet" id="bag-sheet"><button class="close-x" onclick="closeSheets()" aria-label="Close">Close</button><h2>Your shopping bag</h2><p class="sheet-desc">Review your picks, then check out on Shopify.</p>
+<aside class="sheet" id="bag-sheet"><button class="close-x" onclick="closeSheets()" aria-label="Close">Close</button><h2>Your shopping bag</h2><p class="sheet-desc">Review your picks, then check out securely right here.</p>
 <div id="bag-items"></div>
 <div id="bag-foot"></div></aside>
 
@@ -1787,7 +1791,7 @@ ${p.type=='Canvas Wall Art'?grp('Canvas size (inches)','canvasSize',D.canvasSize
 ${['Canvas Wall Art','Water Bottle','Gym Gloves'].includes(p.type)?'':grp('Print color','print',['Gold','White','Emerald'])}
 <p class="preview-note">The image shows the sample design. Your color choices are made to order.</p>
 <div class="buy-row"><button class="add-cart-button" onclick="addToBag(false)">Add to Cart</button><button class="buy-button" onclick="addToBag(true)">Buy Now — $${p.price.toFixed(2)}</button></div>
-<p class="checkout-note">Checkout opens January 2027 on Shopify</p></div>`;
+<p class="checkout-note">Secure checkout with taxes opens January 2027</p></div>`;
 $('productdlg').showModal();}
 function pick(el,key,val){sel[key]=val;el.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===el))}
 let csize='16×16';
@@ -1821,14 +1825,27 @@ function buyCanvas(){pushBag(canvasItem());openSheet('bag');}
 function addCanvasToCart(){pushBag(canvasItem());toast('Africa Unite Canvas added to cart');}
 function removeBag(i){bag.splice(i,1);renderBag()}
 function changeQty(i,d){bag[i].qty+=d;if(bag[i].qty<1)bag.splice(i,1);renderBag()}
+let promoCode='',promoMsg='';
+function cartTotals(){const subtotal=bag.reduce((a,b)=>a+b.price*b.qty,0);const count=bag.reduce((a,b)=>a+b.qty,0);
+const bundlePct=count>=3?20:count==2?15:0;const codePct=promoCode=='WELCOME15'?15:0;
+const pct=Math.max(bundlePct,codePct);
+const label=pct==0?'':(codePct>=bundlePct&&codePct>0?'WELCOME15 (15% off)':('Buy '+count+' bundle ('+pct+'% off)'));
+const discount=subtotal*pct/100;const after=subtotal-discount;
+const shipping=bag.length?(after>=50?0:4.99):0;
+return{subtotal,count,pct,label,discount,after,shipping,total:after+shipping}}
+function applyPromo(){const v=($('promo-input').value||'').trim().toUpperCase();
+if(v=='WELCOME15'){promoCode=v;promoMsg='WELCOME15 applied — 15% off.'}
+else{promoCode='';promoMsg=v?'That code is not valid. Try WELCOME15.':''}
+renderBag();}
 function renderBag(){const count=bag.reduce((a,b)=>a+b.qty,0);
 document.querySelector('.bag-count').textContent=count;
 if(!bag.length){$('bag-items').innerHTML='<div class="bag-empty"><h3>Your bag is empty.</h3><p>Tap Add to Cart or Buy Now on any product.</p></div>';$('bag-foot').innerHTML='';return}
 $('bag-items').innerHTML=bag.map((b,i)=>`<div class="bag-item"><img src="${b.img}" alt="${b.name}"><div><h4>${b.name}</h4><p>${b.type}${b.opts?' · '+b.opts:''}</p><p><strong>$${(b.price*b.qty).toFixed(2)}</strong>${b.qty>1?' ($'+b.price.toFixed(2)+' each)':''}</p><span class="qty-row"><button onclick="changeQty(${i},-1)" aria-label="Decrease quantity">−</button><span>${b.qty}</span><button onclick="changeQty(${i},1)" aria-label="Increase quantity">+</button></span> <button class="bag-remove" onclick="removeBag(${i})">Remove</button></div></div>`).join('');
-const subtotal=bag.reduce((a,b)=>a+b.price*b.qty,0);
-const pct=Math.min(100,subtotal/50*100);
-const ship=subtotal>=50?'You unlocked FREE shipping (orders $50+)':'Add $'+(50-subtotal).toFixed(2)+' more for free shipping ($50+)';
-$('bag-foot').innerHTML=`<div class="bag-total"><span>Subtotal</span><span>$${subtotal.toFixed(2)}</span></div><div class="ship-progress"><i style="width:${pct}%"></i></div><p class="ship-note">${ship}</p><p class="discount-note">Use code WELCOME15 for 15% off at checkout</p><a class="button primary-button full-width" style="display:block;text-align:center" href="https://q4gark-ih.myshopify.com" target="_blank" rel="noopener">Checkout on Shopify</a><p class="checkout-note">Checkout opens January 2027 on Shopify</p>`;}
+const t=cartTotals();
+const pctBar=Math.min(100,t.after/50*100);
+const ship=t.shipping==0?'You unlocked FREE shipping (orders $50+ after discount)':'Add $'+(50-t.after).toFixed(2)+' more for free shipping ($50+ after discount)';
+const bundleNote=t.count<2?'Buy 2 get 15% off, buy 3+ get 20% off — automatic.':(t.count==2?'Buy one more to unlock 20% off.':'Best discount applied automatically — discounts do not stack.');
+$('bag-foot').innerHTML=`<div class="promo-row"><input id="promo-input" placeholder="Discount code" value="${promoCode}" aria-label="Discount code"><button onclick="applyPromo()">Apply</button></div>${promoMsg?`<p class="promo-msg ${promoCode?'ok':''}">${promoMsg}</p>`:''}<p class="discount-note">${bundleNote}</p><div class="bag-line"><span>Subtotal</span><span>$${t.subtotal.toFixed(2)}</span></div>${t.discount?`<div class="bag-line discount"><span>Discount — ${t.label}</span><span>−$${t.discount.toFixed(2)}</span></div>`:''}<div class="bag-line"><span>Shipping</span><span>${t.shipping==0?'FREE':'$'+t.shipping.toFixed(2)}</span></div><div class="bag-total"><span>Total</span><span>$${t.total.toFixed(2)}</span></div><div class="ship-progress"><i style="width:${pctBar}%"></i></div><p class="ship-note">${ship}</p><button class="button primary-button full-width" style="display:block;text-align:center;width:100%" onclick="toast('Secure checkout with taxes opens January 2027')">Checkout</button><p class="checkout-note">Secure checkout with taxes opens January 2027</p>`;}
 renderBag();
 render();renderCanvas();renderCountries();
 </script></body></html>
