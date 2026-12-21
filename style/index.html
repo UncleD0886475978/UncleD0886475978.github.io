@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Style — Color Combinations by Derick / SIM</title>
-<meta name="description" content="52 men's, women's and couples color-combination looks. Browse, search, and check the style on the characters. Built by Derick / SIM.">
+<meta name="description" content="52 men's, women's and couples color-combination looks. Browse, search, and check the style on the painted characters. Built by Derick / SIM.">
 <style>
 :root{--bg:#0d0b12;--card:#17141f;--card2:#1e1a2a;--ink:#f2eee6;--muted:#b8b0a4;--line:#2c2638;--gold:#c9a227}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
@@ -20,21 +20,26 @@ button,.chip{background:var(--card2);color:var(--ink);border:1px solid var(--lin
 button.on{background:var(--gold);color:#171207;border-color:var(--gold);font-weight:bold}
 input[type=search],select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:16px;width:100%}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;margin-top:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;overflow:hidden}
+.thumb{width:100%;height:300px;object-fit:cover;object-position:top center;border-radius:12px;border:1px solid var(--line);display:block;margin-bottom:12px;background:#f4efe4}
 .swatches{display:flex;height:52px;border-radius:10px;overflow:hidden;margin-bottom:12px;border:1px solid var(--line)}
 .swatches div{flex:1;display:flex;align-items:flex-end;padding:5px 8px;font-size:12px}
 .card h3{margin:0 0 6px;font-weight:400;font-size:20px}
 .hook{color:var(--gold);font-style:italic;margin:0 0 8px}
-.pieces{color:var(--muted);font-size:15px;line-height:1.45;margin:0 0 8px}
-details{font-size:14px;color:var(--muted)}summary{cursor:pointer;color:var(--ink)}
+.pieces{color:var(--muted);margin:0 0 10px;line-height:1.45}
+details{color:var(--muted);margin-bottom:10px;line-height:1.45}
+summary{cursor:pointer;color:var(--ink)}
 a{color:var(--gold)}
 .check{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
-.row{display:grid;grid-template-columns:1fr;gap:10px}
-@media(min-width:700px){.row{grid-template-columns:1fr 1fr 1fr}}
-.stage{display:flex;justify-content:center;align-items:flex-start;gap:4px;background:radial-gradient(ellipse at 50% 26%,#2b2340,#120f1a 78%);border:1px solid var(--line);border-radius:14px;padding:18px 6px 12px;margin-top:14px;min-height:380px;overflow:hidden}
-.stage.couples .fig{margin:0 -16px}
-.fig{flex:1 1 0;min-width:0;margin:0;text-align:center}.fig svg{height:350px;width:auto;max-width:100%}
-.fig figcaption{color:var(--muted);font-size:13px;line-height:1.4;margin-top:8px;padding:0 8px;max-width:100%;overflow-wrap:break-word}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:block;color:var(--muted);font-size:14px}
+label select{margin-top:6px;color:var(--ink)}
+.stage{margin-top:16px;background:radial-gradient(ellipse at 50% 30%,#241d38,#120e1c 75%);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.stage img.painted{max-width:min(440px,100%);width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#f4efe4}
+.stage .cap{color:var(--muted);margin:12px auto 0;max-width:520px;line-height:1.45;overflow-wrap:break-word}
+.fallback{max-width:440px;margin:0 auto;text-align:left}
+.fallback .swatches{height:90px}
+.loading{color:var(--muted);font-style:italic;padding:60px 0}
 footer{text-align:center;color:var(--muted);margin-top:44px;font-style:italic}
 .count{color:var(--muted);font-size:14px}
 </style>
@@ -45,7 +50,7 @@ footer{text-align:center;color:var(--muted);margin-top:44px;font-style:italic}
 <h1>Style</h1>
 <p class="sub">Color combinations for women, men, and couples — 52 looks to try</p>
 <div class="rule"></div>
-<p class="note">Browse the library, then check any look on the characters. Choose a Black couple, a White couple, a mixed couple, or a single character.</p>
+<p class="note">Browse the library, then check any look on the painted characters. Choose a Black couple, a White couple, a mixed couple, or a single character.</p>
 </header>
 
 <h2>Check the style</h2>
@@ -70,10 +75,11 @@ footer{text-align:center;color:var(--muted);margin-top:44px;font-style:italic}
 <footer>Built by Derick / SIM — faith, family, future.</footer>
 </div>
 <script>
-const LOOKS=[{"t": "Couples: Midnight Navy \u00d7 Cream", "cat": "couples", "skirt": 0, "a": "Midnight Navy", "ah": "#101c38", "b": "Cream", "bh": "#f3ead8", "p": "Her: off-shoulder midnight navy and cream mermaid evening gown with rhinestone embellishment and a large fabric flower at the shoulder, silver crystal clutch. Him: cream single-breasted blazer over a navy shirt, navy dress trousers, sunglasses", "h": "Saturday night, navy and cream. Make an entrance.", "v": "Midnight navy beside soft cream \u2014 deep and calm on her gown, light and tailored on his blazer. Evening elegance that walks in together and owns the room.", "cap": "Couples: midnight navy + cream. Comment STYLE for the full formula.", "reel": "https://www.facebook.com/share/r/1LzPhVTzmk/?mibextid=wwXIfr"}, {"t": "Long Skirt \u00d7 Fitted Top", "cat": "women", "skirt": 1, "a": "Burgundy", "ah": "#6d1f2c", "b": "Cream", "bh": "#f3ead8", "p": "Fitted burgundy ribbed turtleneck, floor-length cream satin maxi skirt with a front slit, structured burgundy handbag, heels", "h": "Long skirt? Keep the top fitted.", "v": "A long, flowing skirt needs a fitted top to balance it. Burgundy turtleneck, cream satin maxi \u2014 elegance with shape.", "cap": "Long skirt + fitted top. Comment STYLE for the full formula.", "reel": "https://www.facebook.com/share/r/1KBfFWQQdZ/?mibextid=wwXIfr"}, {"t": "Short Skirt \u00d7 Relaxed Top", "cat": "women", "skirt": 1, "a": "Cream", "ah": "#f3ead8", "b": "Deep Navy", "bh": "#1b2a4a", "p": "Longer relaxed cream blouse worn loose over a deep navy short skirt, nude heels, small handbag", "h": "Short skirt, longer top. That is the balance.", "v": "When the skirt goes short, let the top go longer and relaxed. Cream blouse over deep navy \u2014 polished, never trying too hard.", "cap": "Short skirt + relaxed top. Comment STYLE for more formulas.", "reel": "https://www.facebook.com/share/r/1KBfFWQQdZ/?mibextid=wwXIfr"}, {"t": "Fitted Skirt \u00d7 Loose Blouse", "cat": "women", "skirt": 1, "a": "Powder Pink", "ah": "#f2c4ce", "b": "Charcoal", "bh": "#3a3f44", "p": "Loose powder pink puff-sleeve blouse, fitted charcoal pencil skirt, black heels, delicate earrings", "h": "Pencil skirt on? Loosen the blouse.", "v": "A fitted pencil skirt pairs with a loose blouse. Soft volume on top, clean line below \u2014 that contrast is the whole look.", "cap": "Fitted skirt + loose blouse. Comment STYLE for the guide.", "reel": "https://www.facebook.com/share/r/1KBfFWQQdZ/?mibextid=wwXIfr"}, {"t": "Flowy Skirt \u00d7 Structured Top", "cat": "women", "skirt": 1, "a": "Olive", "ah": "#66713d", "b": "Chocolate Brown", "bh": "#5c3a21", "p": "Structured olive square-neck peplum top with buttons, floor-length chocolate brown satin maxi skirt, gold heels, structured handbag", "h": "Flowy skirt needs a top with structure.", "v": "When the skirt flows, the top should hold its shape. An olive peplum over chocolate satin \u2014 movement below, architecture above.", "cap": "Flowy skirt + structured top. Comment STYLE.", "reel": "https://www.facebook.com/share/r/1KBfFWQQdZ/?mibextid=wwXIfr"}, {"t": "Pleated Skirt \u00d7 Tucked-In Top", "cat": "women", "skirt": 1, "a": "Black", "ah": "#171717", "b": "Champagne", "bh": "#d9c29a", "p": "Sleek black top tucked in, champagne pleated midi skirt, black heels, gold chain bag", "h": "Pleats out, top tucked in. Always.", "v": "Pleated skirts shine with a sleek top tucked in. Black over champagne pleats \u2014 the waist stays defined, the pleats do the dancing.", "cap": "Pleated skirt + tucked-in top. Comment STYLE for the full formula.", "reel": "https://www.facebook.com/share/r/1KBfFWQQdZ/?mibextid=wwXIfr"}, {"t": "Strapless Gown Finale", "cat": "women", "skirt": 1, "a": "Emerald", "ah": "#0f6b4f", "b": "Burgundy", "bh": "#6d1f2c", "p": "One emerald strapless satin gown with ruffle and thigh-high slit, one burgundy strapless satin gown with draped bodice, heels, small clutches, statement earrings", "h": "Save the gowns for the finale.", "v": "And for the finale: strapless satin gowns. Emerald beside burgundy \u2014 two jewel tones, one unforgettable entrance.", "cap": "Emerald gown + burgundy gown. Comment STYLE for the full formula.", "reel": "https://www.facebook.com/share/r/1KBfFWQQdZ/?mibextid=wwXIfr"}, {"t": "Couples: Red \u00d7 Black", "cat": "couples", "skirt": 0, "a": "Red", "ah": "#c1272d", "b": "Black", "bh": "#171717", "p": "Her: bright red form-fitting midi dress, square neckline, black heels, small black clutch. Him: all-black suit, black shirt, black loafers", "h": "She wears red. He wears black. That's luxury.", "v": "If she is wearing red, wear black. That is luxury \u2014 her fire, his frame, one picture.", "cap": "Couples: red + black. Comment STYLE for the full formula.", "reel": "https://www.facebook.com/share/r/1CusMVAtnB/?mibextid=wwXIfr"}, {"t": "Couples: Emerald \u00d7 Camel", "cat": "couples", "skirt": 0, "a": "Emerald Green", "ah": "#0f6b4f", "b": "Camel", "bh": "#c19a6b", "p": "Her: emerald green ruched midi dress, gold heels, gold clutch. Him: tan camel suit, cream shirt, brown loafers", "h": "Emerald on her, camel on him. Expensive.", "v": "Emerald green with a camel suit. That expensive look \u2014 rich jewel color softened by warm tan tailoring.", "cap": "Couples: emerald + camel. Comment STYLE for more pairings.", "reel": "https://www.facebook.com/share/r/1CusMVAtnB/?mibextid=wwXIfr"}, {"t": "Couples: White \u00d7 Light Blue", "cat": "couples", "skirt": 0, "a": "White", "ah": "#ffffff", "b": "Light Blue", "bh": "#7fb3e0", "p": "Her: white midi dress with a front slit, nude heels, gold jewelry. Him: light blue suit, white shirt, tan loafers", "h": "White and light blue: rich, warm, sophisticated.", "v": "A white dress beside a light blue suit. Rich, warm, and sophisticated \u2014 clean colors that let the couple shine.", "cap": "Couples: white + light blue. Comment STYLE for the guide.", "reel": "https://www.facebook.com/share/r/1CusMVAtnB/?mibextid=wwXIfr"}, {"t": "Couples: Burgundy \u00d7 Chocolate", "cat": "couples", "skirt": 0, "a": "Burgundy", "ah": "#6d1f2c", "b": "Chocolate Brown", "bh": "#4e3421", "p": "Her: burgundy midi dress, gold heels, gold clutch. Him: chocolate brown suit, cream shirt, dark brown loafers", "h": "Burgundy meets chocolate. Deep, warm, grown.", "v": "Burgundy with chocolate brown. Deep wine and rich cocoa \u2014 the warmest pairing a couple can wear.", "cap": "Couples: burgundy + chocolate brown. Comment STYLE.", "reel": "https://www.facebook.com/share/r/1CusMVAtnB/?mibextid=wwXIfr"}, {"t": "Couples: Black \u00d7 Ivory", "cat": "couples", "skirt": 0, "a": "Black", "ah": "#171717", "b": "Ivory", "bh": "#f5efe0", "p": "Her: black midi dress, black heels, gold earrings, small clutch. Him: ivory cream suit, white shirt, tan loafers", "h": "Black dress, ivory suit. Classic luxury.", "v": "Her black dress, his ivory suit. Classic luxury \u2014 the pairing that never goes out of style.", "cap": "Couples: black + ivory. Comment STYLE for the full formula.", "reel": "https://www.facebook.com/share/r/1CusMVAtnB/?mibextid=wwXIfr"}, {"t": "Royal Blue \u00d7 Orange", "cat": "women", "skirt": 0, "a": "Royal Blue", "ah": "#1d4ed8", "b": "Orange", "bh": "#e86a17", "p": "Royal blue silk blouse, orange tailored wide-leg trousers, orange handbag, strappy heels, gold hoops", "h": "Blue and orange should clash. Watch this.", "v": "Royal blue with orange. Breathtaking. The pairing that stops traffic and starts conversations.", "cap": "Royal blue + orange. Comment STYLE for the full guide.", "reel": "https://www.facebook.com/share/r/1E28GjLXos/?mibextid=wwXIfr"}, {"t": "Terracotta \u00d7 Gold", "cat": "women", "skirt": 1, "a": "Terracotta", "ah": "#c05621", "b": "Gold", "bh": "#b8860b", "p": "Terracotta blouse, gold pleated midi skirt, gold heels, layered gold jewelry", "h": "Warm colors, worn the expensive way.", "v": "Terracotta with gold. Divine. Earth and light in one outfit.", "cap": "Terracotta + gold. Comment STYLE for more pairings.", "reel": "https://www.facebook.com/share/r/1E28GjLXos/?mibextid=wwXIfr"}, {"t": "Emerald \u00d7 Champagne", "cat": "women", "skirt": 1, "a": "Emerald Green", "ah": "#0f6b4f", "b": "Champagne Beige", "bh": "#d9c29a", "p": "Emerald wrap blouse, champagne pleated midi skirt, nude heels, gold chain bag", "h": "The softest way to wear emerald.", "v": "Emerald green with champagne beige. Dreamy. Rich color, softened to perfection.", "cap": "Emerald + champagne. Comment STYLE for the guide.", "reel": "https://www.facebook.com/share/r/1E28GjLXos/?mibextid=wwXIfr"}, {"t": "Deep Plum \u00d7 Cream", "cat": "women", "skirt": 0, "a": "Deep Plum", "ah": "#4b2142", "b": "Cream", "bh": "#f3ead8", "p": "Deep plum tailored trousers, cream blouse, cream handbag, plum heels", "h": "Plum is the new black. Here is proof.", "v": "Deep plum with cream. Irresistible. Dark, rich, and clean all at once.", "cap": "Deep plum + cream. Comment STYLE for more.", "reel": "https://www.facebook.com/share/r/1E28GjLXos/?mibextid=wwXIfr"}, {"t": "Emerald \u00d7 Gold Accents", "cat": "women", "skirt": 0, "a": "Emerald", "ah": "#0a5c42", "b": "Gold", "bh": "#c9a227", "p": "Emerald dress or blouse-and-trousers set, gold heels, gold clutch, statement gold earrings", "h": "One color, finished with gold.", "v": "Emerald with gold accents. Regal without trying. Let the accessories do the talking.", "cap": "Emerald + gold. Comment STYLE for the full formula.", "reel": "https://www.facebook.com/share/r/1E28GjLXos/?mibextid=wwXIfr"}, {"t": "Royal Blue \u00d7 Orange \u2014 Men", "cat": "men", "skirt": 0, "a": "Royal Blue", "ah": "#1d4ed8", "b": "Burnt Orange", "bh": "#cc5500", "p": "Royal blue blazer, white shirt, burnt orange pocket square, navy tailored trousers, brown loafers", "h": "Men, stop playing safe with blue.", "v": "Royal blue with burnt orange. Sharp, confident, unforgettable. This is how a man wears color.", "cap": "Men: royal blue + burnt orange. Comment STYLE.", "reel": "https://www.facebook.com/share/r/1E28GjLXos/?mibextid=wwXIfr"}, {"t": "Terracotta \u00d7 Gold \u2014 Men", "cat": "men", "skirt": 0, "a": "Terracotta", "ah": "#b5522a", "b": "Gold", "bh": "#c9a227", "p": "Terracotta blazer, gold-toned satin shirt, cream pleated trousers, brown loafers, gold watch", "h": "Earth tones, but make it luxury.", "v": "Terracotta with gold. Warm, rich, and grown. The blazer does the talking.", "cap": "Men: terracotta + gold. Comment STYLE for more.", "reel": "https://www.facebook.com/share/r/1E28GjLXos/?mibextid=wwXIfr"}, {"t": "Emerald \u00d7 Champagne \u2014 Men", "cat": "men", "skirt": 0, "a": "Emerald", "ah": "#0f6b4f", "b": "Champagne", "bh": "#d9c29a", "p": "Emerald blazer or knit polo, champagne tailored trousers, tan loafers, gold watch", "h": "Emerald is a man's color too.", "v": "Emerald with champagne. Calm money. Clean lines, rich color, zero effort showing.", "cap": "Men: emerald + champagne. Comment STYLE.", "reel": "https://www.facebook.com/share/r/1E28GjLXos/?mibextid=wwXIfr"}, {"t": "Deep Plum \u00d7 Cream \u2014 Men", "cat": "men", "skirt": 0, "a": "Deep Plum", "ah": "#4b2142", "b": "Cream", "bh": "#f3ead8", "p": "Deep plum suit, cream knit sweater underneath, black loafers, silver watch", "h": "A plum suit walks in. Room goes quiet.", "v": "Deep plum with cream. Bold but clean. This is evening style done right.", "cap": "Men: deep plum + cream. Comment STYLE for the formula.", "reel": "https://www.facebook.com/share/r/1E28GjLXos/?mibextid=wwXIfr"}, {"t": "Navy \u00d7 Mustard \u2014 Men", "cat": "men", "skirt": 0, "a": "Deep Navy", "ah": "#1b2a4a", "b": "Mustard", "bh": "#d9a441", "p": "Navy blazer, mustard knit or trousers, white sneakers or tan loafers", "h": "Navy with black is lazy. Try mustard.", "v": "Deep navy with mustard. Classic, warmed up. Instant polish for any man.", "cap": "Men: navy + mustard. Comment STYLE.", "reel": "https://www.facebook.com/share/r/1E28GjLXos/?mibextid=wwXIfr"}, {"t": "Fuchsia \u00d7 Turquoise", "cat": "women", "skirt": 0, "a": "Fuchsia", "ah": "#c2187a", "b": "Turquoise", "bh": "#14a08c", "p": "Fuchsia wrap dress, turquoise heels, turquoise clutch, gold hoops", "h": "Pink's louder sister just met turquoise.", "v": "Fuchsia with Turquoise. Rich, deliberate, and impossible to ignore. This is the pairing that makes a simple outfit look expensive.", "cap": "fuchsia + turquoise. Comment STYLE for the full formula.", "reel": ""}, {"t": "Lavender \u00d7 Sage", "cat": "women", "skirt": 1, "a": "Lavender", "ah": "#8b7cc8", "b": "Sage", "bh": "#7d9070", "p": "Lavender knit top, sage pleated midi skirt, nude heels, pearl earrings", "h": "Soft colors can still make a statement.", "v": "Lavender meets Sage. Two colors, one statement. Walk in like you planned it \u2014 because you did.", "cap": "lavender + sage. Comment STYLE for the full formula.", "reel": ""}, {"t": "Sky Blue \u00d7 Coral", "cat": "women", "skirt": 0, "a": "Sky Blue", "ah": "#4f9fd8", "b": "Coral", "bh": "#f27059", "p": "Sky blue blouse, coral tailored trousers, white heels, coral handbag", "h": "Sunset colors, worn at noon.", "v": "Pair Sky Blue with Coral and watch the whole outfit wake up. Balanced, bold, and completely wearable.", "cap": "sky blue + coral. Comment STYLE for the full formula.", "reel": ""}, {"t": "Chocolate Brown \u00d7 Powder Pink", "cat": "women", "skirt": 0, "a": "Chocolate Brown", "ah": "#5c3a21", "b": "Powder Pink", "bh": "#f2c4ce", "p": "Chocolate brown tailored suit, powder pink silk camisole, nude pumps", "h": "Brown is not dull. Pair it like this.", "v": "Chocolate Brown and Powder Pink. Not a clash \u2014 a conversation. This is how you wear color with confidence.", "cap": "chocolate brown + powder pink. Comment STYLE for the full formula.", "reel": ""}, {"t": "Scarlet Red \u00d7 Soft Pink", "cat": "women", "skirt": 0, "a": "Scarlet Red", "ah": "#c1272d", "b": "Soft Pink", "bh": "#f0a3b5", "p": "Scarlet blazer, soft pink wide-leg trousers, red heels, pink clutch", "h": "Red and pink were never enemies.", "v": "Scarlet Red with Soft Pink. Rich, deliberate, and impossible to ignore. This is the pairing that makes a simple outfit look expensive.", "cap": "scarlet red + soft pink. Comment STYLE for the full formula.", "reel": ""}, {"t": "Teal \u00d7 Marigold", "cat": "women", "skirt": 1, "a": "Teal", "ah": "#0f766e", "b": "Marigold", "bh": "#e9a13b", "p": "Teal wrap blouse, marigold pleated skirt, gold sandals, woven bag", "h": "The jewel tone nobody is wearing yet.", "v": "Teal meets Marigold. Two colors, one statement. Walk in like you planned it \u2014 because you did.", "cap": "teal + marigold. Comment STYLE for the full formula.", "reel": ""}, {"t": "Olive \u00d7 Ivory", "cat": "women", "skirt": 0, "a": "Olive", "ah": "#66713d", "b": "Ivory", "bh": "#f5efe0", "p": "Olive tailored trousers, ivory silk blouse, tan heels, gold jewelry", "h": "Quiet colors, expensive result.", "v": "Pair Olive with Ivory and watch the whole outfit wake up. Balanced, bold, and completely wearable.", "cap": "olive + ivory. Comment STYLE for the full formula.", "reel": ""}, {"t": "Electric Violet \u00d7 Lemon Yellow", "cat": "women", "skirt": 0, "a": "Electric Violet", "ah": "#6d28d9", "b": "Lemon Yellow", "bh": "#ecd13f", "p": "Violet midi dress, lemon heels, lemon mini bag, silver earrings", "h": "Purple and yellow: opposites that attract.", "v": "Electric Violet and Lemon Yellow. Not a clash \u2014 a conversation. This is how you wear color with confidence.", "cap": "electric violet + lemon yellow. Comment STYLE for the full formula.", "reel": ""}, {"t": "Mint \u00d7 Lilac", "cat": "women", "skirt": 0, "a": "Mint", "ah": "#7fc8a9", "b": "Lilac", "bh": "#b794d9", "p": "Mint blouse, lilac tailored trousers, white heels, lilac handbag", "h": "Pastels, but make them grown.", "v": "Mint with Lilac. Rich, deliberate, and impossible to ignore. This is the pairing that makes a simple outfit look expensive.", "cap": "mint + lilac. Comment STYLE for the full formula.", "reel": ""}, {"t": "Charcoal \u00d7 Hot Pink", "cat": "women", "skirt": 0, "a": "Charcoal", "ah": "#3a3f44", "b": "Hot Pink", "bh": "#e93a8b", "p": "Charcoal tailored suit, hot pink top, pink heels, silver hoops", "h": "Grey gets interesting with one loud friend.", "v": "Charcoal meets Hot Pink. Two colors, one statement. Walk in like you planned it \u2014 because you did.", "cap": "charcoal + hot pink. Comment STYLE for the full formula.", "reel": ""}, {"t": "Peach \u00d7 Aqua", "cat": "women", "skirt": 0, "a": "Peach", "ah": "#ee9a6b", "b": "Aqua", "bh": "#3fb3b3", "p": "Peach sundress, aqua sandals, aqua clutch, gold bangles", "h": "Beach colors, city polish.", "v": "Pair Peach with Aqua and watch the whole outfit wake up. Balanced, bold, and completely wearable.", "cap": "peach + aqua. Comment STYLE for the full formula.", "reel": ""}, {"t": "Burgundy \u00d7 Blush Pink", "cat": "women", "skirt": 0, "a": "Burgundy", "ah": "#6d1f2c", "b": "Blush Pink", "bh": "#e8b4b8", "p": "Burgundy tailored trousers, blush blouse, nude heels, delicate gold jewelry", "h": "Burgundy is not boring. You pair it wrong.", "v": "Burgundy and Blush Pink. Not a clash \u2014 a conversation. This is how you wear color with confidence.", "cap": "burgundy + blush pink. Comment STYLE for the full formula.", "reel": ""}, {"t": "Forest Green \u00d7 Camel", "cat": "women", "skirt": 1, "a": "Forest Green", "ah": "#1e4634", "b": "Camel", "bh": "#c19a6b", "p": "Forest green coat, camel pleated skirt, cream top, brown boots", "h": "The quiet-luxury pairing nobody talks about.", "v": "Forest Green with Camel. Rich, deliberate, and impossible to ignore. This is the pairing that makes a simple outfit look expensive.", "cap": "forest green + camel. Comment STYLE for the full formula.", "reel": ""}, {"t": "Black \u00d7 White", "cat": "women", "skirt": 0, "a": "Black", "ah": "#171717", "b": "White", "bh": "#ffffff", "p": "Black tailored trousers, crisp white blouse, black heels, white handbag", "h": "No color at all. Still the loudest outfit here.", "v": "Black meets White. Two colors, one statement. Walk in like you planned it \u2014 because you did.", "cap": "black + white. Comment STYLE for the full formula.", "reel": ""}, {"t": "Sunflower Yellow \u00d7 Deep Purple", "cat": "women", "skirt": 0, "a": "Sunflower Yellow", "ah": "#e3a008", "b": "Deep Purple", "bh": "#4c1d95", "p": "Sunflower yellow dress, deep purple heels, purple clutch, gold earrings", "h": "Yellow walks in. Purple makes it royal.", "v": "Pair Sunflower Yellow with Deep Purple and watch the whole outfit wake up. Balanced, bold, and completely wearable.", "cap": "sunflower yellow + deep purple. Comment STYLE for the full formula.", "reel": ""}, {"t": "Olive \u00d7 Tan \u2014 Men", "cat": "men", "skirt": 0, "a": "Olive", "ah": "#5f6f3e", "b": "Tan", "bh": "#c8a97e", "p": "Olive blazer, tan tailored trousers, white shirt, brown suede loafers", "h": "Olive is the new navy. Fight me.", "v": "Olive and Tan. Not a clash \u2014 a conversation. This is how you wear color with confidence.", "cap": "Men: olive + tan. Comment STYLE for the full formula.", "reel": ""}, {"t": "Burgundy \u00d7 Charcoal \u2014 Men", "cat": "men", "skirt": 0, "a": "Burgundy", "ah": "#641e2e", "b": "Charcoal", "bh": "#3a3f44", "p": "Burgundy blazer, charcoal trousers, black loafers, silver watch", "h": "Dark on dark, done the right way.", "v": "Burgundy with Charcoal. Rich, deliberate, and impossible to ignore. This is the pairing that makes a simple outfit look expensive.", "cap": "Men: burgundy + charcoal. Comment STYLE for the full formula.", "reel": ""}, {"t": "Teal \u00d7 Sand \u2014 Men", "cat": "men", "skirt": 0, "a": "Teal", "ah": "#0f5e63", "b": "Sand", "bh": "#d6c29a", "p": "Teal knit polo, sand tailored trousers, tan loafers, gold watch", "h": "Teal: blue and green had a stylish child.", "v": "Teal meets Sand. Two colors, one statement. Walk in like you planned it \u2014 because you did.", "cap": "Men: teal + sand. Comment STYLE for the full formula.", "reel": ""}, {"t": "Sky Blue \u00d7 Khaki \u2014 Men", "cat": "men", "skirt": 0, "a": "Sky Blue", "ah": "#5aa9e6", "b": "Khaki", "bh": "#b3a077", "p": "Sky blue Oxford shirt, khaki chinos, white sneakers, brown belt", "h": "The cleanest casual pairing a man can wear.", "v": "Pair Sky Blue with Khaki and watch the whole outfit wake up. Balanced, bold, and completely wearable.", "cap": "Men: sky blue + khaki. Comment STYLE for the full formula.", "reel": ""}, {"t": "Chocolate Brown \u00d7 Powder Blue \u2014 Men", "cat": "men", "skirt": 0, "a": "Chocolate Brown", "ah": "#4e3421", "b": "Powder Blue", "bh": "#9fc3e8", "p": "Chocolate brown suit, powder blue shirt, dark brown loafers", "h": "Brown suit, blue shirt. Underrated forever.", "v": "Chocolate Brown and Powder Blue. Not a clash \u2014 a conversation. This is how you wear color with confidence.", "cap": "Men: chocolate brown + powder blue. Comment STYLE for the full formula.", "reel": ""}, {"t": "Coral \u00d7 Navy \u2014 Men", "cat": "men", "skirt": 0, "a": "Coral", "ah": "#f27059", "b": "Navy", "bh": "#1f3355", "p": "Coral short-sleeve shirt, navy tailored shorts or trousers, white sneakers", "h": "Summer color, grown-man rules.", "v": "Coral with Navy. Rich, deliberate, and impossible to ignore. This is the pairing that makes a simple outfit look expensive.", "cap": "Men: coral + navy. Comment STYLE for the full formula.", "reel": ""}, {"t": "Soft Pink \u00d7 Slate Grey \u2014 Men", "cat": "men", "skirt": 0, "a": "Soft Pink", "ah": "#e8a7b8", "b": "Slate Grey", "bh": "#5b6b7a", "p": "Soft pink shirt, slate grey suit, black loafers, silver watch", "h": "Real men wear pink. With slate, it's armor.", "v": "Soft Pink meets Slate Grey. Two colors, one statement. Walk in like you planned it \u2014 because you did.", "cap": "Men: soft pink + slate grey. Comment STYLE for the full formula.", "reel": ""}, {"t": "Lavender \u00d7 White \u2014 Men", "cat": "men", "skirt": 0, "a": "Lavender", "ah": "#9a8ac6", "b": "White", "bh": "#ffffff", "p": "Lavender blazer, white trousers, white sneakers, silver bracelet", "h": "Lavender is a power color now.", "v": "Pair Lavender with White and watch the whole outfit wake up. Balanced, bold, and completely wearable.", "cap": "Men: lavender + white. Comment STYLE for the full formula.", "reel": ""}, {"t": "Rust \u00d7 Denim Blue \u2014 Men", "cat": "men", "skirt": 0, "a": "Rust", "ah": "#b4532a", "b": "Denim Blue", "bh": "#3d5a80", "p": "Rust knit sweater, dark denim jeans, brown boots, tan belt", "h": "Rust and denim: autumn in one outfit.", "v": "Rust and Denim Blue. Not a clash \u2014 a conversation. This is how you wear color with confidence.", "cap": "Men: rust + denim blue. Comment STYLE for the full formula.", "reel": ""}, {"t": "Cobalt Blue \u00d7 White \u2014 Men", "cat": "men", "skirt": 0, "a": "Cobalt Blue", "ah": "#2447c5", "b": "White", "bh": "#ffffff", "p": "Cobalt blue blazer, white trousers, white shirt, tan loafers", "h": "Cobalt and white. Clean as a flag.", "v": "Cobalt Blue with White. Rich, deliberate, and impossible to ignore. This is the pairing that makes a simple outfit look expensive.", "cap": "Men: cobalt blue + white. Comment STYLE for the full formula.", "reel": ""}, {"t": "Forest Green \u00d7 Rust \u2014 Men", "cat": "men", "skirt": 0, "a": "Forest Green", "ah": "#1e4634", "b": "Rust", "bh": "#b4532a", "p": "Forest green overcoat, rust sweater, charcoal trousers, brown boots", "h": "Two earth tones, zero boredom.", "v": "Forest Green meets Rust. Two colors, one statement. Walk in like you planned it \u2014 because you did.", "cap": "Men: forest green + rust. Comment STYLE for the full formula.", "reel": ""}, {"t": "Mustard \u00d7 Olive \u2014 Men", "cat": "men", "skirt": 0, "a": "Mustard", "ah": "#d9a441", "b": "Olive", "bh": "#66713d", "p": "Mustard knit, olive tailored trousers, brown loafers, gold watch", "h": "Mustard grew up. Olive is its witness.", "v": "Pair Mustard with Olive and watch the whole outfit wake up. Balanced, bold, and completely wearable.", "cap": "Men: mustard + olive. Comment STYLE for the full formula.", "reel": ""}, {"t": "Mint \u00d7 White \u2014 Men", "cat": "men", "skirt": 0, "a": "Mint", "ah": "#6fbf9a", "b": "White", "bh": "#ffffff", "p": "Mint polo shirt, white tailored trousers, white sneakers", "h": "Fresh enough to lower the temperature.", "v": "Mint and White. Not a clash \u2014 a conversation. This is how you wear color with confidence.", "cap": "Men: mint + white. Comment STYLE for the full formula.", "reel": ""}, {"t": "Black \u00d7 Camel \u2014 Men", "cat": "men", "skirt": 0, "a": "Black", "ah": "#171717", "b": "Camel", "bh": "#c19a6b", "p": "Black turtleneck, camel overcoat, black trousers, black boots", "h": "Black and camel: the winter uniform of kings.", "v": "Black with Camel. Rich, deliberate, and impossible to ignore. This is the pairing that makes a simple outfit look expensive.", "cap": "Men: black + camel. Comment STYLE for the full formula.", "reel": ""}, {"t": "Maroon \u00d7 Tan \u2014 Men", "cat": "men", "skirt": 0, "a": "Maroon", "ah": "#5e2129", "b": "Tan", "bh": "#c8a97e", "p": "Maroon blazer, tan trousers, cream shirt, brown loafers", "h": "Maroon is burgundy's confident brother.", "v": "Maroon meets Tan. Two colors, one statement. Walk in like you planned it \u2014 because you did.", "cap": "Men: maroon + tan. Comment STYLE for the full formula.", "reel": ""}];
+const LOOKS=[{"t": "Couples: Midnight Navy × Cream", "cat": "couples", "skirt": 0, "a": "Midnight Navy", "ah": "#101c38", "b": "Cream", "bh": "#f3ead8", "p": "Her: off-shoulder midnight navy and cream mermaid evening gown with rhinestone embellishment and a large fabric flower at the shoulder, silver crystal clutch. Him: cream single-breasted blazer over a navy shirt, navy dress trousers, sunglasses", "h": "Saturday night, navy and cream. Make an entrance.", "v": "Midnight navy beside soft cream — deep and calm on her gown, light and tailored on his blazer. Evening elegance that walks in together and owns the room.", "cap": "Couples: midnight navy + cream. Comment STYLE for the full formula."}, {"t": "Long Skirt × Fitted Top", "cat": "women", "skirt": 1, "a": "Burgundy", "ah": "#6d1f2c", "b": "Cream", "bh": "#f3ead8", "p": "Fitted burgundy ribbed turtleneck, floor-length cream satin maxi skirt with a front slit, structured burgundy handbag, heels", "h": "Long skirt? Keep the top fitted.", "v": "A long, flowing skirt needs a fitted top to balance it. Burgundy turtleneck, cream satin maxi — elegance with shape.", "cap": "Long skirt + fitted top. Comment STYLE for the full formula."}, {"t": "Short Skirt × Relaxed Top", "cat": "women", "skirt": 1, "a": "Cream", "ah": "#f3ead8", "b": "Deep Navy", "bh": "#1b2a4a", "p": "Longer relaxed cream blouse worn loose over a deep navy short skirt, nude heels, small handbag", "h": "Short skirt, longer top. That is the balance.", "v": "When the skirt goes short, let the top go longer and relaxed. Cream blouse over deep navy — polished, never trying too hard.", "cap": "Short skirt + relaxed top. Comment STYLE for more formulas."}, {"t": "Fitted Skirt × Loose Blouse", "cat": "women", "skirt": 1, "a": "Powder Pink", "ah": "#f2c4ce", "b": "Charcoal", "bh": "#3a3f44", "p": "Loose powder pink puff-sleeve blouse, fitted charcoal pencil skirt, black heels, delicate earrings", "h": "Pencil skirt on? Loosen the blouse.", "v": "A fitted pencil skirt pairs with a loose blouse. Soft volume on top, clean line below — that contrast is the whole look.", "cap": "Fitted skirt + loose blouse. Comment STYLE for the guide."}, {"t": "Flowy Skirt × Structured Top", "cat": "women", "skirt": 1, "a": "Olive", "ah": "#66713d", "b": "Chocolate Brown", "bh": "#5c3a21", "p": "Structured olive square-neck peplum top with buttons, floor-length chocolate brown satin maxi skirt, gold heels, structured handbag", "h": "Flowy skirt needs a top with structure.", "v": "When the skirt flows, the top should hold its shape. An olive peplum over chocolate satin — movement below, architecture above.", "cap": "Flowy skirt + structured top. Comment STYLE."}, {"t": "Pleated Skirt × Tucked-In Top", "cat": "women", "skirt": 1, "a": "Black", "ah": "#171717", "b": "Champagne", "bh": "#d9c29a", "p": "Sleek black top tucked in, champagne pleated midi skirt, black heels, gold chain bag", "h": "Pleats out, top tucked in. Always.", "v": "Pleated skirts shine with a sleek top tucked in. Black over champagne pleats — the waist stays defined, the pleats do the dancing.", "cap": "Pleated skirt + tucked-in top. Comment STYLE for the full formula."}, {"t": "Strapless Gown Finale", "cat": "women", "skirt": 1, "a": "Emerald", "ah": "#0f6b4f", "b": "Burgundy", "bh": "#6d1f2c", "p": "One emerald strapless satin gown with ruffle and thigh-high slit, one burgundy strapless satin gown with draped bodice, heels, small clutches, statement earrings", "h": "Save the gowns for the finale.", "v": "And for the finale: strapless satin gowns. Emerald beside burgundy — two jewel tones, one unforgettable entrance.", "cap": "Emerald gown + burgundy gown. Comment STYLE for the full formula."}, {"t": "Couples: Red × Black", "cat": "couples", "skirt": 0, "a": "Red", "ah": "#c1272d", "b": "Black", "bh": "#171717", "p": "Her: bright red form-fitting midi dress, square neckline, black heels, small black clutch. Him: all-black suit, black shirt, black loafers", "h": "She wears red. He wears black. That's luxury.", "v": "If she is wearing red, wear black. That is luxury — her fire, his frame, one picture.", "cap": "Couples: red + black. Comment STYLE for the full formula."}, {"t": "Couples: Emerald × Camel", "cat": "couples", "skirt": 0, "a": "Emerald Green", "ah": "#0f6b4f", "b": "Camel", "bh": "#c19a6b", "p": "Her: emerald green ruched midi dress, gold heels, gold clutch. Him: tan camel suit, cream shirt, brown loafers", "h": "Emerald on her, camel on him. Expensive.", "v": "Emerald green with a camel suit. That expensive look — rich jewel color softened by warm tan tailoring.", "cap": "Couples: emerald + camel. Comment STYLE for more pairings."}, {"t": "Couples: White × Light Blue", "cat": "couples", "skirt": 0, "a": "White", "ah": "#ffffff", "b": "Light Blue", "bh": "#7fb3e0", "p": "Her: white midi dress with a front slit, nude heels, gold jewelry. Him: light blue suit, white shirt, tan loafers", "h": "White and light blue: rich, warm, sophisticated.", "v": "A white dress beside a light blue suit. Rich, warm, and sophisticated — clean colors that let the couple shine.", "cap": "Couples: white + light blue. Comment STYLE for the guide."}, {"t": "Couples: Burgundy × Chocolate", "cat": "couples", "skirt": 0, "a": "Burgundy", "ah": "#6d1f2c", "b": "Chocolate Brown", "bh": "#4e3421", "p": "Her: burgundy midi dress, gold heels, gold clutch. Him: chocolate brown suit, cream shirt, dark brown loafers", "h": "Burgundy meets chocolate. Deep, warm, grown.", "v": "Burgundy with chocolate brown. Deep wine and rich cocoa — the warmest pairing a couple can wear.", "cap": "Couples: burgundy + chocolate brown. Comment STYLE."}, {"t": "Couples: Black × Ivory", "cat": "couples", "skirt": 0, "a": "Black", "ah": "#171717", "b": "Ivory", "bh": "#f5efe0", "p": "Her: black midi dress, black heels, gold earrings, small clutch. Him: ivory cream suit, white shirt, tan loafers", "h": "Black dress, ivory suit. Classic luxury.", "v": "Her black dress, his ivory suit. Classic luxury — the pairing that never goes out of style.", "cap": "Couples: black + ivory. Comment STYLE for the full formula."}, {"t": "Royal Blue × Orange", "cat": "women", "skirt": 0, "a": "Royal Blue", "ah": "#1d4ed8", "b": "Orange", "bh": "#e86a17", "p": "Royal blue silk blouse, orange tailored wide-leg trousers, orange handbag, strappy heels, gold hoops", "h": "Blue and orange should clash. Watch this.", "v": "Royal blue with orange. Breathtaking. The pairing that stops traffic and starts conversations.", "cap": "Royal blue + orange. Comment STYLE for the full guide."}, {"t": "Terracotta × Gold", "cat": "women", "skirt": 1, "a": "Terracotta", "ah": "#c05621", "b": "Gold", "bh": "#b8860b", "p": "Terracotta blouse, gold pleated midi skirt, gold heels, layered gold jewelry", "h": "Warm colors, worn the expensive way.", "v": "Terracotta with gold. Divine. Earth and light in one outfit.", "cap": "Terracotta + gold. Comment STYLE for more pairings."}, {"t": "Emerald × Champagne", "cat": "women", "skirt": 1, "a": "Emerald Green", "ah": "#0f6b4f", "b": "Champagne Beige", "bh": "#d9c29a", "p": "Emerald wrap blouse, champagne pleated midi skirt, nude heels, gold chain bag", "h": "The softest way to wear emerald.", "v": "Emerald green with champagne beige. Dreamy. Rich color, softened to perfection.", "cap": "Emerald + champagne. Comment STYLE for the guide."}, {"t": "Deep Plum × Cream", "cat": "women", "skirt": 0, "a": "Deep Plum", "ah": "#4b2142", "b": "Cream", "bh": "#f3ead8", "p": "Deep plum tailored trousers, cream blouse, cream handbag, plum heels", "h": "Plum is the new black. Here is proof.", "v": "Deep plum with cream. Irresistible. Dark, rich, and clean all at once.", "cap": "Deep plum + cream. Comment STYLE for more."}, {"t": "Emerald × Gold Accents", "cat": "women", "skirt": 0, "a": "Emerald", "ah": "#0a5c42", "b": "Gold", "bh": "#c9a227", "p": "Emerald dress or blouse-and-trousers set, gold heels, gold clutch, statement gold earrings", "h": "One color, finished with gold.", "v": "Emerald with gold accents. Regal without trying. Let the accessories do the talking.", "cap": "Emerald + gold. Comment STYLE for the full formula."}, {"t": "Royal Blue × Orange — Men", "cat": "men", "skirt": 0, "a": "Royal Blue", "ah": "#1d4ed8", "b": "Burnt Orange", "bh": "#cc5500", "p": "Royal blue blazer, white shirt, burnt orange pocket square, navy tailored trousers, brown loafers", "h": "Men, stop playing safe with blue.", "v": "Royal blue with burnt orange. Sharp, confident, unforgettable. This is how a man wears color.", "cap": "Men: royal blue + burnt orange. Comment STYLE."}, {"t": "Terracotta × Gold — Men", "cat": "men", "skirt": 0, "a": "Terracotta", "ah": "#b5522a", "b": "Gold", "bh": "#c9a227", "p": "Terracotta blazer, gold-toned satin shirt, cream pleated trousers, brown loafers, gold watch", "h": "Earth tones, but make it luxury.", "v": "Terracotta with gold. Warm, rich, and grown. The blazer does the talking.", "cap": "Men: terracotta + gold. Comment STYLE for more."}, {"t": "Emerald × Champagne — Men", "cat": "men", "skirt": 0, "a": "Emerald", "ah": "#0f6b4f", "b": "Champagne", "bh": "#d9c29a", "p": "Emerald blazer or knit polo, champagne tailored trousers, tan loafers, gold watch", "h": "Emerald is a man's color too.", "v": "Emerald with champagne. Calm money. Clean lines, rich color, zero effort showing.", "cap": "Men: emerald + champagne. Comment STYLE."}, {"t": "Deep Plum × Cream — Men", "cat": "men", "skirt": 0, "a": "Deep Plum", "ah": "#4b2142", "b": "Cream", "bh": "#f3ead8", "p": "Deep plum suit, cream knit sweater underneath, black loafers, silver watch", "h": "A plum suit walks in. Room goes quiet.", "v": "Deep plum with cream. Bold but clean. This is evening style done right.", "cap": "Men: deep plum + cream. Comment STYLE for the formula."}, {"t": "Navy × Mustard — Men", "cat": "men", "skirt": 0, "a": "Deep Navy", "ah": "#1b2a4a", "b": "Mustard", "bh": "#d9a441", "p": "Navy blazer, mustard knit or trousers, white sneakers or tan loafers", "h": "Navy with black is lazy. Try mustard.", "v": "Deep navy with mustard. Classic, warmed up. Instant polish for any man.", "cap": "Men: navy + mustard. Comment STYLE."}, {"t": "Fuchsia × Turquoise", "cat": "women", "skirt": 0, "a": "Fuchsia", "ah": "#c2187a", "b": "Turquoise", "bh": "#14a08c", "p": "Fuchsia wrap dress, turquoise heels, turquoise clutch, gold hoops", "h": "Pink's louder sister just met turquoise.", "v": "Fuchsia with Turquoise. Rich, deliberate, and impossible to ignore. This is the pairing that makes a simple outfit look expensive.", "cap": "fuchsia + turquoise. Comment STYLE for the full formula."}, {"t": "Lavender × Sage", "cat": "women", "skirt": 1, "a": "Lavender", "ah": "#8b7cc8", "b": "Sage", "bh": "#7d9070", "p": "Lavender knit top, sage pleated midi skirt, nude heels, pearl earrings", "h": "Soft colors can still make a statement.", "v": "Lavender meets Sage. Two colors, one statement. Walk in like you planned it — because you did.", "cap": "lavender + sage. Comment STYLE for the full formula."}, {"t": "Sky Blue × Coral", "cat": "women", "skirt": 0, "a": "Sky Blue", "ah": "#4f9fd8", "b": "Coral", "bh": "#f27059", "p": "Sky blue blouse, coral tailored trousers, white heels, coral handbag", "h": "Sunset colors, worn at noon.", "v": "Pair Sky Blue with Coral and watch the whole outfit wake up. Balanced, bold, and completely wearable.", "cap": "sky blue + coral. Comment STYLE for the full formula."}, {"t": "Chocolate Brown × Powder Pink", "cat": "women", "skirt": 0, "a": "Chocolate Brown", "ah": "#5c3a21", "b": "Powder Pink", "bh": "#f2c4ce", "p": "Chocolate brown tailored suit, powder pink silk camisole, nude pumps", "h": "Brown is not dull. Pair it like this.", "v": "Chocolate Brown and Powder Pink. Not a clash — a conversation. This is how you wear color with confidence.", "cap": "chocolate brown + powder pink. Comment STYLE for the full formula."}, {"t": "Scarlet Red × Soft Pink", "cat": "women", "skirt": 0, "a": "Scarlet Red", "ah": "#c1272d", "b": "Soft Pink", "bh": "#f0a3b5", "p": "Scarlet blazer, soft pink wide-leg trousers, red heels, pink clutch", "h": "Red and pink were never enemies.", "v": "Scarlet Red with Soft Pink. Rich, deliberate, and impossible to ignore. This is the pairing that makes a simple outfit look expensive.", "cap": "scarlet red + soft pink. Comment STYLE for the full formula."}, {"t": "Teal × Marigold", "cat": "women", "skirt": 1, "a": "Teal", "ah": "#0f766e", "b": "Marigold", "bh": "#e9a13b", "p": "Teal wrap blouse, marigold pleated skirt, gold sandals, woven bag", "h": "The jewel tone nobody is wearing yet.", "v": "Teal meets Marigold. Two colors, one statement. Walk in like you planned it — because you did.", "cap": "teal + marigold. Comment STYLE for the full formula."}, {"t": "Olive × Ivory", "cat": "women", "skirt": 0, "a": "Olive", "ah": "#66713d", "b": "Ivory", "bh": "#f5efe0", "p": "Olive tailored trousers, ivory silk blouse, tan heels, gold jewelry", "h": "Quiet colors, expensive result.", "v": "Pair Olive with Ivory and watch the whole outfit wake up. Balanced, bold, and completely wearable.", "cap": "olive + ivory. Comment STYLE for the full formula."}, {"t": "Electric Violet × Lemon Yellow", "cat": "women", "skirt": 0, "a": "Electric Violet", "ah": "#6d28d9", "b": "Lemon Yellow", "bh": "#ecd13f", "p": "Violet midi dress, lemon heels, lemon mini bag, silver earrings", "h": "Purple and yellow: opposites that attract.", "v": "Electric Violet and Lemon Yellow. Not a clash — a conversation. This is how you wear color with confidence.", "cap": "electric violet + lemon yellow. Comment STYLE for the full formula."}, {"t": "Mint × Lilac", "cat": "women", "skirt": 0, "a": "Mint", "ah": "#7fc8a9", "b": "Lilac", "bh": "#b794d9", "p": "Mint blouse, lilac tailored trousers, white heels, lilac handbag", "h": "Pastels, but make them grown.", "v": "Mint with Lilac. Rich, deliberate, and impossible to ignore. This is the pairing that makes a simple outfit look expensive.", "cap": "mint + lilac. Comment STYLE for the full formula."}, {"t": "Charcoal × Hot Pink", "cat": "women", "skirt": 0, "a": "Charcoal", "ah": "#3a3f44", "b": "Hot Pink", "bh": "#e93a8b", "p": "Charcoal tailored suit, hot pink top, pink heels, silver hoops", "h": "Grey gets interesting with one loud friend.", "v": "Charcoal meets Hot Pink. Two colors, one statement. Walk in like you planned it — because you did.", "cap": "charcoal + hot pink. Comment STYLE for the full formula."}, {"t": "Peach × Aqua", "cat": "women", "skirt": 0, "a": "Peach", "ah": "#ee9a6b", "b": "Aqua", "bh": "#3fb3b3", "p": "Peach sundress, aqua sandals, aqua clutch, gold bangles", "h": "Beach colors, city polish.", "v": "Pair Peach with Aqua and watch the whole outfit wake up. Balanced, bold, and completely wearable.", "cap": "peach + aqua. Comment STYLE for the full formula."}, {"t": "Burgundy × Blush Pink", "cat": "women", "skirt": 0, "a": "Burgundy", "ah": "#6d1f2c", "b": "Blush Pink", "bh": "#e8b4b8", "p": "Burgundy tailored trousers, blush blouse, nude heels, delicate gold jewelry", "h": "Burgundy is not boring. You pair it wrong.", "v": "Burgundy and Blush Pink. Not a clash — a conversation. This is how you wear color with confidence.", "cap": "burgundy + blush pink. Comment STYLE for the full formula."}, {"t": "Forest Green × Camel", "cat": "women", "skirt": 1, "a": "Forest Green", "ah": "#1e4634", "b": "Camel", "bh": "#c19a6b", "p": "Forest green coat, camel pleated skirt, cream top, brown boots", "h": "The quiet-luxury pairing nobody talks about.", "v": "Forest Green with Camel. Rich, deliberate, and impossible to ignore. This is the pairing that makes a simple outfit look expensive.", "cap": "forest green + camel. Comment STYLE for the full formula."}, {"t": "Black × White", "cat": "women", "skirt": 0, "a": "Black", "ah": "#171717", "b": "White", "bh": "#ffffff", "p": "Black tailored trousers, crisp white blouse, black heels, white handbag", "h": "No color at all. Still the loudest outfit here.", "v": "Black meets White. Two colors, one statement. Walk in like you planned it — because you did.", "cap": "black + white. Comment STYLE for the full formula."}, {"t": "Sunflower Yellow × Deep Purple", "cat": "women", "skirt": 0, "a": "Sunflower Yellow", "ah": "#e3a008", "b": "Deep Purple", "bh": "#4c1d95", "p": "Sunflower yellow dress, deep purple heels, purple clutch, gold earrings", "h": "Yellow walks in. Purple makes it royal.", "v": "Pair Sunflower Yellow with Deep Purple and watch the whole outfit wake up. Balanced, bold, and completely wearable.", "cap": "sunflower yellow + deep purple. Comment STYLE for the full formula."}, {"t": "Olive × Tan — Men", "cat": "men", "skirt": 0, "a": "Olive", "ah": "#5f6f3e", "b": "Tan", "bh": "#c8a97e", "p": "Olive blazer, tan tailored trousers, white shirt, brown suede loafers", "h": "Olive is the new navy. Fight me.", "v": "Olive and Tan. Not a clash — a conversation. This is how you wear color with confidence.", "cap": "Men: olive + tan. Comment STYLE for the full formula."}, {"t": "Burgundy × Charcoal — Men", "cat": "men", "skirt": 0, "a": "Burgundy", "ah": "#641e2e", "b": "Charcoal", "bh": "#3a3f44", "p": "Burgundy blazer, charcoal trousers, black loafers, silver watch", "h": "Dark on dark, done the right way.", "v": "Burgundy with Charcoal. Rich, deliberate, and impossible to ignore. This is the pairing that makes a simple outfit look expensive.", "cap": "Men: burgundy + charcoal. Comment STYLE for the full formula."}, {"t": "Teal × Sand — Men", "cat": "men", "skirt": 0, "a": "Teal", "ah": "#0f5e63", "b": "Sand", "bh": "#d6c29a", "p": "Teal knit polo, sand tailored trousers, tan loafers, gold watch", "h": "Teal: blue and green had a stylish child.", "v": "Teal meets Sand. Two colors, one statement. Walk in like you planned it — because you did.", "cap": "Men: teal + sand. Comment STYLE for the full formula."}, {"t": "Sky Blue × Khaki — Men", "cat": "men", "skirt": 0, "a": "Sky Blue", "ah": "#5aa9e6", "b": "Khaki", "bh": "#b3a077", "p": "Sky blue Oxford shirt, khaki chinos, white sneakers, brown belt", "h": "The cleanest casual pairing a man can wear.", "v": "Pair Sky Blue with Khaki and watch the whole outfit wake up. Balanced, bold, and completely wearable.", "cap": "Men: sky blue + khaki. Comment STYLE for the full formula."}, {"t": "Chocolate Brown × Powder Blue — Men", "cat": "men", "skirt": 0, "a": "Chocolate Brown", "ah": "#4e3421", "b": "Powder Blue", "bh": "#9fc3e8", "p": "Chocolate brown suit, powder blue shirt, dark brown loafers", "h": "Brown suit, blue shirt. Underrated forever.", "v": "Chocolate Brown and Powder Blue. Not a clash — a conversation. This is how you wear color with confidence.", "cap": "Men: chocolate brown + powder blue. Comment STYLE for the full formula."}, {"t": "Coral × Navy — Men", "cat": "men", "skirt": 0, "a": "Coral", "ah": "#f27059", "b": "Navy", "bh": "#1f3355", "p": "Coral short-sleeve shirt, navy tailored shorts or trousers, white sneakers", "h": "Summer color, grown-man rules.", "v": "Coral with Navy. Rich, deliberate, and impossible to ignore. This is the pairing that makes a simple outfit look expensive.", "cap": "Men: coral + navy. Comment STYLE for the full formula."}, {"t": "Soft Pink × Slate Grey — Men", "cat": "men", "skirt": 0, "a": "Soft Pink", "ah": "#e8a7b8", "b": "Slate Grey", "bh": "#5b6b7a", "p": "Soft pink shirt, slate grey suit, black loafers, silver watch", "h": "Real men wear pink. With slate, it's armor.", "v": "Soft Pink meets Slate Grey. Two colors, one statement. Walk in like you planned it — because you did.", "cap": "Men: soft pink + slate grey. Comment STYLE for the full formula."}, {"t": "Lavender × White — Men", "cat": "men", "skirt": 0, "a": "Lavender", "ah": "#9a8ac6", "b": "White", "bh": "#ffffff", "p": "Lavender blazer, white trousers, white sneakers, silver bracelet", "h": "Lavender is a power color now.", "v": "Pair Lavender with White and watch the whole outfit wake up. Balanced, bold, and completely wearable.", "cap": "Men: lavender + white. Comment STYLE for the full formula."}, {"t": "Rust × Denim Blue — Men", "cat": "men", "skirt": 0, "a": "Rust", "ah": "#b4532a", "b": "Denim Blue", "bh": "#3d5a80", "p": "Rust knit sweater, dark denim jeans, brown boots, tan belt", "h": "Rust and denim: autumn in one outfit.", "v": "Rust and Denim Blue. Not a clash — a conversation. This is how you wear color with confidence.", "cap": "Men: rust + denim blue. Comment STYLE for the full formula."}, {"t": "Cobalt Blue × White — Men", "cat": "men", "skirt": 0, "a": "Cobalt Blue", "ah": "#2447c5", "b": "White", "bh": "#ffffff", "p": "Cobalt blue blazer, white trousers, white shirt, tan loafers", "h": "Cobalt and white. Clean as a flag.", "v": "Cobalt Blue with White. Rich, deliberate, and impossible to ignore. This is the pairing that makes a simple outfit look expensive.", "cap": "Men: cobalt blue + white. Comment STYLE for the full formula."}, {"t": "Forest Green × Rust — Men", "cat": "men", "skirt": 0, "a": "Forest Green", "ah": "#1e4634", "b": "Rust", "bh": "#b4532a", "p": "Forest green overcoat, rust sweater, charcoal trousers, brown boots", "h": "Two earth tones, zero boredom.", "v": "Forest Green meets Rust. Two colors, one statement. Walk in like you planned it — because you did.", "cap": "Men: forest green + rust. Comment STYLE for the full formula."}, {"t": "Mustard × Olive — Men", "cat": "men", "skirt": 0, "a": "Mustard", "ah": "#d9a441", "b": "Olive", "bh": "#66713d", "p": "Mustard knit, olive tailored trousers, brown loafers, gold watch", "h": "Mustard grew up. Olive is its witness.", "v": "Pair Mustard with Olive and watch the whole outfit wake up. Balanced, bold, and completely wearable.", "cap": "Men: mustard + olive. Comment STYLE for the full formula."}, {"t": "Mint × White — Men", "cat": "men", "skirt": 0, "a": "Mint", "ah": "#6fbf9a", "b": "White", "bh": "#ffffff", "p": "Mint polo shirt, white tailored trousers, white sneakers", "h": "Fresh enough to lower the temperature.", "v": "Mint and White. Not a clash — a conversation. This is how you wear color with confidence.", "cap": "Men: mint + white. Comment STYLE for the full formula."}, {"t": "Black × Camel — Men", "cat": "men", "skirt": 0, "a": "Black", "ah": "#171717", "b": "Camel", "bh": "#c19a6b", "p": "Black turtleneck, camel overcoat, black trousers, black boots", "h": "Black and camel: the winter uniform of kings.", "v": "Black with Camel. Rich, deliberate, and impossible to ignore. This is the pairing that makes a simple outfit look expensive.", "cap": "Men: black + camel. Comment STYLE for the full formula."}, {"t": "Maroon × Tan — Men", "cat": "men", "skirt": 0, "a": "Maroon", "ah": "#5e2129", "b": "Tan", "bh": "#c8a97e", "p": "Maroon blazer, tan trousers, cream shirt, brown loafers", "h": "Maroon is burgundy's confident brother.", "v": "Maroon meets Tan. Two colors, one statement. Walk in like you planned it — because you did.", "cap": "Men: maroon + tan. Comment STYLE for the full formula."}];
 const $=id=>document.getElementById(id);
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc=s=>String(s).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function textOn(hex){const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return (r*299+g*587+b*114)/1000>150?'#241d12':'#f7f2e7'}
+function imgPath(i,mode,cast){return 'img/'+String(i).padStart(2,'0')+'-'+mode+'-'+cast+'.svg'}
 let filter='all';
 function render(){
  const q=$('q').value.trim().toLowerCase();
@@ -82,296 +88,66 @@ function render(){
  $('grid').innerHTML=list.map(l=>{
   const i=LOOKS.indexOf(l);
   return `<article class="card">
+   <img class="thumb" loading="lazy" src="${imgPath(i,l.cat,'mixed')}" alt="Painted preview of ${esc(l.t)}" onerror="this.remove()">
    <div class="swatches"><div style="background:${l.ah};color:${textOn(l.ah)}">${esc(l.a)}</div><div style="background:${l.bh};color:${textOn(l.bh)};justify-content:flex-end">${esc(l.b)}</div></div>
    <h3>${esc(l.t)}</h3><p class="hook">${esc(l.h)}</p><p class="pieces">${esc(l.p)}</p>
    <details><summary>Voiceover and caption</summary><p>${esc(l.v)}</p><p>${esc(l.cap)}</p></details>
-   <p><button onclick="tryLook(${i})">Check on character</button>${l.reel?` &nbsp;<a href="${l.reel}" target="_blank" rel="noopener">Watch the reel</a>`:''}</p>
+   <p><button onclick="tryLook(${i})">Check on character</button></p>
   </article>`}).join('')||'<p class="note">No looks match that search.</p>';
 }
 $('filters').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;filter=e.target.dataset.f;document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('on',b===e.target));render()});
 $('q').addEventListener('input',render);
 
-/* Check the style */
-const SKIN={black:'#6b3f23',white:'#eec39f'};
-const HAIR={black:'#14100d',white:'#7a5230'};
-function garment(l){
- const s=(l.t+' '+l.p).toLowerCase();
- if(s.includes('gown'))return'gown';
- if(s.includes('short skirt'))return'shortskirt';
- if(s.includes('skirt'))return'skirt';
- if(s.includes('dress')||s.includes('sundress'))return'dress';
- return'trousers';
-}
-/* Elegant fashion-illustration characters (inline SVG) */
-let __uid=0;
-function shade(hex,amt){ // amt -100..100
- const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;
- const t=amt<0?0:255,p=Math.abs(amt)/100;
- r=Math.round(r+(t-r)*p);g=Math.round(g+(t-g)*p);b=Math.round(b+(t-b)*p);
- return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1);
-}
-function grad(id,c1,c2,c3){return `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${c1}"/><stop offset=".45" stop-color="${c2}"/><stop offset="1" stop-color="${c3}"/></linearGradient>`}
-function clothGrad(id,hex){return grad(id,shade(hex,-28),shade(hex,14),shade(hex,-38))}
-function skinGrad(id,hex){return grad(id,shade(hex,-16),shade(hex,10),shade(hex,-24))}
-
-function womanFace(skin,hair,u){
- const lip=shade(skin,-38), blush=shade(skin,-6);
- return `
- <!-- neck -->
- <path d="M101 66 L101 92 Q110 98 119 92 L119 66 Q110 74 101 66Z" fill="url(#sk${u})"/>
- <path d="M101 66 Q110 74 119 66 L119 78 Q110 85 101 78Z" fill="${shade(skin,-26)}" opacity=".55"/>
- <!-- ears + gold hoops -->
- <ellipse cx="88.5" cy="52" rx="4" ry="6.5" fill="${shade(skin,-8)}"/>
- <ellipse cx="131.5" cy="52" rx="4" ry="6.5" fill="${shade(skin,-8)}"/>
- <circle cx="87" cy="66" r="6.5" fill="none" stroke="#d9b64a" stroke-width="2.2"/>
- <circle cx="133" cy="66" r="6.5" fill="none" stroke="#d9b64a" stroke-width="2.2"/>
- <!-- face -->
- <path d="M110 22 C126 22 132 34 131.5 48 C131 63 124 76 110 79 C96 76 89 63 88.5 48 C88 34 94 22 110 22Z" fill="url(#sk${u})"/>
- <path d="M88.5 48 C89 63 96 76 110 79 C101 76 94 64 93.5 48 C93 36 97 26 104 22.5 C94 24 88 34 88.5 48Z" fill="${shade(skin,12)}" opacity=".5"/>
- <ellipse cx="96" cy="60" rx="6" ry="3.6" fill="${blush}" opacity=".45"/>
- <ellipse cx="124" cy="60" rx="6" ry="3.6" fill="${blush}" opacity=".45"/>
- <!-- brows -->
- <path d="M93 42 Q99.5 38.4 106 41.4" stroke="${shade(hair,6)}" stroke-width="2.3" fill="none" stroke-linecap="round"/>
- <path d="M114 41.4 Q120.5 38.4 127 42" stroke="${shade(hair,6)}" stroke-width="2.3" fill="none" stroke-linecap="round"/>
- <!-- eyes -->
- <path d="M93.5 48.5 Q99.5 44.6 105.5 48.5 Q99.5 51.6 93.5 48.5Z" fill="#fff8f2"/>
- <path d="M114.5 48.5 Q120.5 44.6 126.5 48.5 Q120.5 51.6 114.5 48.5Z" fill="#fff8f2"/>
- <circle cx="99.5" cy="48.2" r="2.9" fill="#4a2c17"/><circle cx="120.5" cy="48.2" r="2.9" fill="#4a2c17"/>
- <circle cx="99.5" cy="48.2" r="1.45" fill="#140b06"/><circle cx="120.5" cy="48.2" r="1.45" fill="#140b06"/>
- <circle cx="100.5" cy="47.2" r=".85" fill="#fff"/><circle cx="121.5" cy="47.2" r=".85" fill="#fff"/>
- <path d="M92.8 48.8 Q99.5 43.8 106.2 48.4 L108.4 46.8" stroke="#1c110a" stroke-width="2" fill="none" stroke-linecap="round"/>
- <path d="M113.8 48.4 Q120.5 43.8 127.2 48.8 L129.4 47.2" stroke="#1c110a" stroke-width="2" fill="none" stroke-linecap="round"/>
- <path d="M94.5 50.6 Q99.5 52.6 104.5 50.6" stroke="${shade(skin,-34)}" stroke-width="1" fill="none" opacity=".7"/>
- <path d="M115.5 50.6 Q120.5 52.6 125.5 50.6" stroke="${shade(skin,-34)}" stroke-width="1" fill="none" opacity=".7"/>
- <!-- nose -->
- <path d="M110 50 L108.2 59 Q110 61 112 59.6" stroke="${shade(skin,-30)}" stroke-width="1.3" fill="none" stroke-linecap="round"/>
- <!-- lips -->
- <path d="M101.5 67.5 Q106 64.6 110 66.8 Q114 64.6 118.5 67.5 Q114.5 72.6 110 72.6 Q105.5 72.6 101.5 67.5Z" fill="${lip}"/>
- <path d="M103.5 67.8 Q110 69.4 116.5 67.8" stroke="${shade(lip,-30)}" stroke-width="1" fill="none"/>
- <ellipse cx="110" cy="70.6" rx="3.4" ry="1.1" fill="${shade(lip,26)}" opacity=".8"/>`;
-}
-function womanHairBack(hair,u){
- return `<path d="M110 10 C82 10 68 30 70 58 C71 78 64 92 68 112 C71 128 62 140 68 158 C73 173 66 188 74 202 C82 190 84 176 82 160 L86 96 C84 66 88 34 110 30 C132 34 136 66 134 96 L138 160 C136 176 138 190 146 202 C154 188 147 173 152 158 C158 140 149 128 152 112 C156 92 149 78 150 58 C152 30 138 10 110 10Z" fill="url(#hr${u})"/>`;
-}
-function womanHairFront(hair,u){
- const hi=shade(hair,34);
- return `
- <path d="M110 14 C92 14 84 28 85 46 C86 34 94 24 106 21 C98 30 94 42 95 56 C90 44 91 30 97 20 C88 26 84 40 86 58 L88 118 C84 96 80 70 84 44 C87 24 96 12 110 12 C124 12 133 24 136 44 C140 70 136 96 132 118 L134 58 C136 40 132 26 123 20 C129 30 130 44 125 56 C126 42 122 30 114 21 C126 24 134 34 135 46 C136 28 128 14 110 14Z" fill="url(#hr${u})"/>
- <path d="M91 34 C88 52 88 72 90 92" stroke="${hi}" stroke-width="2.2" fill="none" opacity=".4" stroke-linecap="round"/>
- <path d="M129 34 C132 52 132 72 130 92" stroke="${hi}" stroke-width="2.2" fill="none" opacity=".4" stroke-linecap="round"/>
- <path d="M99 19 C94 26 92 36 93 48" stroke="${hi}" stroke-width="2" fill="none" opacity=".45" stroke-linecap="round"/>
- <path d="M121 19 C126 26 128 36 127 48" stroke="${hi}" stroke-width="2" fill="none" opacity=".45" stroke-linecap="round"/>`;
-}
-function womanLegs(skin,u,hemY){
- // legs from hips (y~196) to ankles 382; drawn full, garments cover top
- return `
- <path d="M88 190 C86 236 88 272 92 306 C94 330 93 356 94 380 L106 380 C106 348 105 322 104 296 C103 262 104 226 106 196Z" fill="url(#sk${u})"/>
- <path d="M114 196 C116 226 117 262 116 296 C115 322 114 348 114 380 L126 380 C127 356 126 330 128 306 C132 272 134 236 132 190Z" fill="url(#sk${u})"/>
- <path d="M92 306 C94 330 93 356 94 380 L99 380 C98 352 97 328 96 304Z" fill="${shade(skin,-18)}" opacity=".5"/>
- <path d="M128 306 C126 330 127 356 126 380 L121 380 C122 352 123 328 124 304Z" fill="${shade(skin,-18)}" opacity=".5"/>`;
-}
-function heels(color){
- return `
- <path d="M93 378 L107 378 L109 388 L114 396 Q115 399 111 399 L95 399 Q92 388 93 378Z" fill="${color}"/>
- <path d="M95.5 394 L98.5 394 L98 406 L95.8 406Z" fill="${shade(color,-20)}"/>
- <path d="M113 378 L127 378 L128 388 L134 396 Q135 399 131 399 L115 399 Q112 388 113 378Z" fill="${color}"/>
- <path d="M125.5 394 L128.5 394 L129 406 L126.8 406Z" fill="${shade(color,-20)}"/>
- <path d="M94 382 Q100 386 107 382" stroke="${shade(color,42)}" stroke-width="1.6" fill="none"/>
- <path d="M114 382 Q121 386 128 382" stroke="${shade(color,42)}" stroke-width="1.6" fill="none"/>`;
-}
-function womanArms(skin,u,sleeve){
- // left arm down graceful, right arm bent holding bag
- const sl=sleeve?`<path d="M76 96 C64 104 56 122 54 142 L72 148 C74 130 78 114 84 104Z" fill="${sleeve}"/><path d="M144 96 C156 104 164 122 166 142 L148 148 C146 130 142 114 136 104Z" fill="${sleeve}"/>`:'';
- return `
- <path d="M79 98 C66 110 57 134 54 162 C52 184 54 204 59 219 L69 215 C65 196 65 176 68 156 C71 134 77 116 85 106Z" fill="url(#sk${u})"/>
- <path d="M58 218 C55 228 57 238 63 242 C69 240 72 232 71 222 L70 214Z" fill="url(#sk${u})"/>
- <path d="M141 98 C154 110 163 132 166 156 C168 176 166 196 161 211 L151 207 C155 190 155 172 152 154 C149 134 143 116 135 106Z" fill="url(#sk${u})"/>
- <path d="M151 206 C148 216 150 226 156 230 C162 228 165 220 163 210Z" fill="url(#sk${u})"/>
- ${sl}`;
-}
-function handbag(color,u){
- return `
- <path d="M146 222 C146 208 156 200 164 200 C172 200 182 208 182 222" fill="none" stroke="${shade(color,-30)}" stroke-width="3.4"/>
- <path d="M142 222 L186 222 L183 258 Q164 263 145 258Z" fill="url(#bag${u})"/>
- <path d="M140 222 L188 222 L187 234 L141 234Z" fill="${shade(color,-22)}"/>
- <rect x="157" y="230" width="14" height="9" rx="2" fill="#d9b64a"/>
- <path d="M148 240 L146 258 M180 240 L182 258" stroke="${shade(color,-26)}" stroke-width="1.6" opacity=".7"/>`;
-}
-function folds(paths,color,op){return paths.map(d=>`<path d="${d}" stroke="${color}" stroke-width="1.7" fill="none" opacity="${op||.35}" stroke-linecap="round"/>`).join('')}
-
-function woman(skin,hair,top,bottom,kind){
- const u=++__uid;
- const dark=shade(top,-34), lite=shade(top,30);
- let garmentSvg='', bagColor=bottom, shoe='#2a1d14';
- const shoulders=`<path d="M84 92 Q110 82 136 92 L140 118 Q110 128 80 118Z" fill="url(#sk${u})"/>`;
- if(kind==='gown'){
-  garmentSvg=`
-  <path d="M82 104 Q110 118 138 104 C140 128 136 148 130 166 C142 184 146 206 144 232 C142 268 150 312 162 356 Q164 372 158 378 L128 378 C124 340 120 300 118 262 C112 300 104 340 96 378 L64 378 Q58 368 62 350 C72 308 78 268 76 232 C74 206 78 184 90 166 C84 148 80 128 82 104Z" fill="url(#top${u})"/>
-  <path d="M82 104 Q110 118 138 104 L137 116 Q110 129 83 116Z" fill="${shade(top,-18)}"/>
-  <path d="M90 166 Q110 176 130 166 L132 178 Q110 188 88 178Z" fill="${shade(bottom,-6)}" opacity=".9"/>
-  ${folds(['M96 190 C92 240 88 300 84 360','M124 190 C128 240 134 300 142 358','M110 196 C110 250 110 310 108 366'],dark,.4)}
-  ${folds(['M102 190 C100 240 98 300 96 356','M118 196 C120 246 124 302 130 354'],lite,.35)}
-  <circle cx="85" cy="106" r="7" fill="${shade(bottom,-4)}"/><circle cx="78.5" cy="112" r="5.2" fill="${shade(bottom,-16)}"/><circle cx="91.5" cy="112" r="5.2" fill="${shade(bottom,6)}"/><circle cx="85" cy="110" r="2.2" fill="#d9b64a"/>`;
- }else if(kind==='dress'){
-  garmentSvg=`
-  <path d="M84 100 Q110 112 136 100 C138 126 134 146 128 162 C146 190 156 228 160 268 Q110 284 60 268 C64 228 74 190 92 162 C86 146 82 126 84 100Z" fill="url(#top${u})"/>
-  <path d="M92 162 Q110 171 128 162 L130 174 Q110 183 90 174Z" fill="${shade(bottom,-4)}"/>
-  ${folds(['M96 182 C90 212 84 240 80 264','M110 186 C110 216 110 244 110 270','M124 182 C130 212 136 240 140 264'],dark,.38)}
-  ${folds(['M103 184 C100 214 97 242 95 266','M117 184 C120 214 123 242 125 266'],lite,.32)}
-  <path d="M60 268 Q110 284 160 268 L160 276 Q110 292 60 276Z" fill="${shade(top,-20)}"/>`;
- }else{
-  const isSkirt=kind==='skirt'||kind==='shortskirt';
-  const topSvg=`
-  <path d="M78 94 Q110 84 142 94 C144 122 139 144 131 162 L89 162 C81 144 76 122 78 94Z" fill="url(#top${u})"/>
-  <path d="M94 92 Q110 104 126 92 Q110 98 94 92Z" fill="${shade(top,-24)}"/>
-  ${folds(['M94 116 C92 132 92 146 94 158','M126 116 C128 132 128 146 126 158'],dark,.35)}
-  ${folds(['M104 112 C103 128 103 144 104 158','M116 112 C117 128 117 144 116 158'],lite,.3)}`;
-  let lowerSvg='';
-  if(kind==='shortskirt'){
-   lowerSvg=`<path d="M88 160 L132 160 C140 184 146 206 148 230 Q110 242 72 230 C74 206 80 184 88 160Z" fill="url(#bot${u})"/>
-   <path d="M88 160 L132 160 L134 172 L86 172Z" fill="${shade(bottom,-20)}"/>
-   ${folds(['M96 176 C93 194 90 212 88 228','M110 178 L110 234','M124 176 C127 194 130 212 132 228'],shade(bottom,-34),.4)}
-   <path d="M72 230 Q110 242 148 230 L148 238 Q110 250 72 238Z" fill="${shade(bottom,-16)}"/>`;
-  }else if(kind==='skirt'){
-   lowerSvg=`<path d="M88 160 L132 160 C142 200 150 252 154 306 Q152 336 146 352 Q110 362 74 352 Q68 336 66 306 C70 252 78 200 88 160Z" fill="url(#bot${u})"/>
-   <path d="M88 160 L132 160 L134 174 L86 174Z" fill="${shade(bottom,-20)}"/>
-   ${folds(['M96 180 C90 230 86 290 84 344','M110 182 C110 236 110 296 110 352','M124 180 C130 230 134 290 136 344'],shade(bottom,-34),.4)}
-   ${folds(['M103 182 C100 234 98 292 97 346','M117 182 C120 234 122 292 123 346'],shade(bottom,26),.3)}`;
-  }else{ // trousers wide-leg
-   lowerSvg=`<path d="M87 160 L133 160 C138 214 140 286 138 356 L138 376 L112 376 C111 322 110 268 110 224 C110 268 109 322 108 376 L82 376 L82 356 C80 286 82 214 87 160Z" fill="url(#bot${u})"/>
-   <path d="M87 160 L133 160 L134 174 L86 174Z" fill="${shade(bottom,-20)}"/>
-   <path d="M96 182 C95 244 95 310 96 368 M124 182 C125 244 125 310 124 368" stroke="${shade(bottom,30)}" stroke-width="2" fill="none" opacity=".45"/>
-   ${folds(['M90 190 C89 250 89 312 90 360','M130 190 C131 250 131 312 130 360'],shade(bottom,-32),.35)}`;
-  }
-  garmentSvg=topSvg+lowerSvg;
- }
- return `<svg viewBox="0 0 220 420" role="img" aria-label="Woman character">
- <defs>${skinGrad('sk'+u,skin)}${grad('hr'+u,shade(hair,-10),shade(hair,26),shade(hair,-30))}${clothGrad('top'+u,top)}${clothGrad('bot'+u,bottom)}${clothGrad('bag'+u,bagColor)}</defs>
- <ellipse cx="110" cy="406" rx="58" ry="8" fill="#000" opacity=".35"/>
- ${womanHairBack(hair,u)}
- ${womanLegs(skin,u)}
- ${shoulders}
- ${womanArms(skin,u,(kind==='gown'||kind==='dress')?'':shade(top,-8))}
- ${garmentSvg}
- ${handbag(bagColor,u)}
- ${heels(shoe)}
- ${womanFace(skin,hair,u)}
- ${womanHairFront(hair,u)}
- </svg>`;
-}
-
-function manFace(skin,hair,u){
- const lip=shade(skin,-30);
- return `
- <path d="M100 64 L100 90 Q110 96 120 90 L120 64 Q110 72 100 64Z" fill="url(#msk${u})"/>
- <path d="M100 64 Q110 72 120 64 L120 76 Q110 83 100 76Z" fill="${shade(skin,-26)}" opacity=".55"/>
- <ellipse cx="87.5" cy="50" rx="4" ry="6.5" fill="${shade(skin,-8)}"/>
- <ellipse cx="132.5" cy="50" rx="4" ry="6.5" fill="${shade(skin,-8)}"/>
- <path d="M110 20 C127 20 133 32 132.5 46 C132 62 126 75 110 78 C94 75 88 62 87.5 46 C87 32 93 20 110 20Z" fill="url(#msk${u})"/>
- <path d="M92 62 Q96 74 110 78 Q124 74 128 62 Q124 72 110 74 Q96 72 92 62Z" fill="${shade(skin,-20)}" opacity=".5"/>
- <path d="M92 40 Q99 36.8 106 39.6" stroke="${shade(hair,4)}" stroke-width="2.8" fill="none" stroke-linecap="round"/>
- <path d="M114 39.6 Q121 36.8 128 40" stroke="${shade(hair,4)}" stroke-width="2.8" fill="none" stroke-linecap="round"/>
- <path d="M93.5 46.5 Q99.5 42.8 105.5 46.5 Q99.5 49.4 93.5 46.5Z" fill="#fff8f2"/>
- <path d="M114.5 46.5 Q120.5 42.8 126.5 46.5 Q120.5 49.4 114.5 46.5Z" fill="#fff8f2"/>
- <circle cx="99.5" cy="46.2" r="2.8" fill="#3d2413"/><circle cx="120.5" cy="46.2" r="2.8" fill="#3d2413"/>
- <circle cx="99.5" cy="46.2" r="1.4" fill="#120a05"/><circle cx="120.5" cy="46.2" r="1.4" fill="#120a05"/>
- <circle cx="100.5" cy="45.2" r=".8" fill="#fff"/><circle cx="121.5" cy="45.2" r=".8" fill="#fff"/>
- <path d="M93 46.8 Q99.5 42.2 106 46.4" stroke="#1c110a" stroke-width="1.9" fill="none" stroke-linecap="round"/>
- <path d="M114 46.4 Q120.5 42.2 127 46.8" stroke="#1c110a" stroke-width="1.9" fill="none" stroke-linecap="round"/>
- <path d="M110 48 L108 58 Q110 60.2 112.2 58.8" stroke="${shade(skin,-30)}" stroke-width="1.4" fill="none" stroke-linecap="round"/>
- <path d="M102 66.5 Q110 70.5 118 66.5 Q114 71.5 110 71.5 Q106 71.5 102 66.5Z" fill="${lip}"/>`;
-}
-function manHair(hair,u){
- const hi=shade(hair,36);
- return `
- <path d="M85.5 52 C83 28 93 11 110 11 C127 11 137 28 134.5 52 L130.5 50 C131.5 36 127 25 118 21 C124 29 126.5 38 126 47 C122 32 115 24 104 24.5 C94 25 88.5 36 89.5 50Z" fill="url(#mhr${u})"/>
- <path d="M95 20 C103 14.5 115 14 124 20" stroke="${hi}" stroke-width="2.2" fill="none" opacity=".4" stroke-linecap="round"/>
- <path d="M93 28 C101 21.5 113 20 122 25" stroke="${hi}" stroke-width="1.7" fill="none" opacity=".3" stroke-linecap="round"/>`;
-}
-function man(skin,hair,blazer,trousers){
- const u=++__uid;
- const shirt='#f6f0e2';
- return `<svg viewBox="0 0 220 420" role="img" aria-label="Man character">
- <defs>${skinGrad('msk'+u,skin)}${grad('mhr'+u,shade(hair,-8),shade(hair,28),shade(hair,-28))}${clothGrad('blz'+u,blazer)}${clothGrad('trs'+u,trousers)}</defs>
- <ellipse cx="110" cy="406" rx="60" ry="8" fill="#000" opacity=".35"/>
- <!-- trousers -->
- <path d="M82 196 L138 196 C142 252 143 316 141 372 L140 384 L114 384 C113 330 111 278 110 240 C109 278 107 330 106 384 L80 384 L79 372 C77 316 78 252 82 196Z" fill="url(#trs${u})"/>
- <path d="M94 210 C93 268 93 326 94 376 M126 210 C127 268 127 326 126 376" stroke="${shade(trousers,32)}" stroke-width="2" fill="none" opacity=".5"/>
- ${folds(['M86 214 C85 272 85 328 86 368','M134 214 C135 272 135 328 134 368'],shade(trousers,-32),.35)}
- <!-- shoes -->
- <path d="M78 382 L108 382 L110 394 Q110 400 102 400 L72 400 Q70 390 78 382Z" fill="#2a1a10"/>
- <path d="M112 382 L142 382 Q150 390 148 400 L118 400 Q110 400 110 394Z" fill="#2a1a10"/>
- <path d="M76 390 Q90 386 104 390 M116 390 Q130 386 144 390" stroke="#8a6844" stroke-width="1.8" fill="none"/>
- <!-- arms / sleeves -->
- <path d="M72 100 C56 114 47 142 45 174 C44 198 47 220 53 236 L67 231 C63 210 63 188 66 166 C69 142 76 122 84 110Z" fill="url(#blz${u})"/>
- <path d="M148 100 C164 114 173 142 175 174 C176 198 173 220 167 236 L153 231 C157 210 157 188 154 166 C151 142 144 122 136 110Z" fill="url(#blz${u})"/>
- <path d="M52 234 L68 229 L69 240 L54 245Z" fill="${shirt}"/>
- <path d="M152 229 L168 234 L166 245 L151 240Z" fill="${shirt}"/>
- <path d="M54 243 C51 254 53 264 59 268 C65 266 68 258 67 248Z" fill="url(#msk${u})"/>
- <path d="M153 248 C152 258 155 266 161 268 C167 264 169 254 166 243Z" fill="url(#msk${u})"/>
- <!-- torso blazer -->
- <path d="M70 96 Q110 84 150 96 C154 132 152 170 146 206 L74 206 C68 170 66 132 70 96Z" fill="url(#blz${u})"/>
- <path d="M96 90 L110 138 L124 90 Q110 84 96 90Z" fill="${shirt}"/>
- <path d="M96 90 L110 138 L102 150 L86 100Z" fill="${shade(blazer,-20)}"/>
- <path d="M124 90 L110 138 L118 150 L134 100Z" fill="${shade(blazer,-20)}"/>
- <path d="M102 150 L110 138 L118 150 L116 206 L104 206Z" fill="${shade(blazer,-10)}"/>
- <circle cx="110" cy="168" r="2.6" fill="${shade(blazer,-42)}"/>
- <circle cx="110" cy="186" r="2.6" fill="${shade(blazer,-42)}"/>
- <path d="M126 128 L142 124 L141 134 L127 137Z" fill="${shade(blazer,-24)}"/>
- <path d="M129 127 L138 125 L134 118Z" fill="#f6f0e2"/>
- ${folds(['M80 120 C78 148 79 178 82 200','M140 120 C142 148 141 178 138 200'],shade(blazer,-34),.4)}
- ${folds(['M88 116 C87 144 88 174 90 198','M132 116 C133 144 132 174 130 198'],shade(blazer,28),.3)}
- ${manFace(skin,hair,u)}
- ${manHair(hair,u)}
- </svg>`;
-}
+/* Check the style — painted previews exported from the Style space */
 const CAST={
  women:[['mixed','Black & White women'],['black','Two Black women'],['white','Two White women'],['single-black','Single Black woman'],['single-white','Single White woman']],
  men:[['mixed','Black & White men'],['black','Two Black men'],['white','Two White men'],['single-black','Single Black man'],['single-white','Single White man']],
  couples:[['mixed','Black & White couple'],['black','Black couple'],['white','White couple']]
 };
-function castOptions(){
+function castOptions(keep){
  const mode=$('modeSel').value;
+ const prev=keep?$('castSel').value:null;
  $('castSel').innerHTML=CAST[mode].map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
+ if(prev&&CAST[mode].some(([v])=>v===prev))$('castSel').value=prev;
 }
-function figure(kind,race,l,swap,label){
- const top=swap?l.bh:l.ah, bottom=swap?l.ah:l.bh;
- const svg=kind==='woman'?woman(SKIN[race],HAIR[race],top,bottom,garment(l)):man(SKIN[race],HAIR[race],top,bottom);
- return `<figure class="fig">${svg}<figcaption>${label}</figcaption></figure>`;
+function castLabel(mode,cast){const f=CAST[mode].find(([v])=>v===cast);return f?f[1]:cast}
+function fallbackCard(i,l,mode,cast){
+ return `<div class="fallback">
+  <div class="swatches"><div style="background:${l.ah};color:${textOn(l.ah)}">${esc(l.a)}</div><div style="background:${l.bh};color:${textOn(l.bh)};justify-content:flex-end">${esc(l.b)}</div></div>
+  <h3 style="font-weight:400;margin:0 0 6px">${esc(l.t)}</h3>
+  <p class="pieces">${esc(l.p)}</p>
+  <p class="note">Painted preview for this look is in ${l.cat} mode. <button onclick="nativeMode()">Show painted ${l.cat}</button></p>
+ </div>`;
+}
+function nativeMode(){
+ const l=LOOKS[+$('lookSel').value];
+ $('modeSel').value=l.cat;castOptions(true);stage();
 }
 function stage(){
- const l=LOOKS[+$('lookSel').value],mode=$('modeSel').value,cast=$('castSel').value;
- const capRace=r=>r==='black'?'Black':'White';
- let html='';
- if(mode==='couples'){
-  const her=cast==='white'?'white':'black', him=cast==='black'?'black':'white';
-  const herKind=(l.t+l.p).toLowerCase().includes('gown')?'gown':'dress';
-  html=`<figure class="fig">${woman(SKIN[her],HAIR[her],l.ah,l.bh,herKind)}<figcaption>${capRace(her)} woman · ${esc(l.a)}</figcaption></figure>
-        <figure class="fig">${man(SKIN[him],HAIR[him],l.bh,l.ah)}<figcaption>${capRace(him)} man · ${esc(l.b)} suit</figcaption></figure>`;
+ const i=+$('lookSel').value,l=LOOKS[i],mode=$('modeSel').value,cast=$('castSel').value;
+ const cap=`${castLabel(mode,cast)} · ${esc(l.a)} × ${esc(l.b)}`;
+ if(mode!==l.cat){
+  $('stage').innerHTML=fallbackCard(i,l,mode,cast)+`<p class="cap">${cap}</p>`;
  }else{
-  const kind=mode==='women'?'woman':'man';
-  if(cast.startsWith('single')){
-   const race=cast.endsWith('black')?'black':'white';
-   html=figure(kind,race,l,false,`${capRace(race)} ${kind} · ${esc(l.a)} × ${esc(l.b)}`);
-  }else{
-   const r1=cast==='white'?'white':'black', r2=cast==='black'?'black':'white';
-   html=figure(kind,r1,l,false,`${capRace(r1)} ${kind} · ${esc(l.a)} top, ${esc(l.b)} below`)
-       +figure(kind,r2,l,true,`${capRace(r2)} ${kind} · ${esc(l.b)} top, ${esc(l.a)} below`);
-  }
+  $('stage').innerHTML=`<div class="loading">Painting…</div>`;
+  const img=new Image();
+  img.className='painted';
+  img.alt='Painted preview: '+l.t+', '+castLabel(mode,cast);
+  img.onload=()=>{if(+$('lookSel').value===i&&$('modeSel').value===mode&&$('castSel').value===cast){$('stage').innerHTML='';$('stage').appendChild(img);const p=document.createElement('p');p.className='cap';p.textContent=castLabel(mode,cast)+' · '+l.a+' × '+l.b;$('stage').appendChild(p);}};
+  img.onerror=()=>{if(+$('lookSel').value===i)$('stage').innerHTML=fallbackCard(i,l,mode,cast)+`<p class="cap">${cap}</p>`;};
+  img.src=imgPath(i,mode,cast);
  }
- $('stage').className='stage'+(mode==='couples'?' couples':'');
- $('stage').innerHTML=html;
  $('stageNote').textContent=l.t+' — '+l.h;
 }
 function tryLook(i){
  $('lookSel').value=i;
  const l=LOOKS[i];
- $('modeSel').value=l.cat;castOptions();stage();
+ $('modeSel').value=l.cat;castOptions(true);stage();
  document.querySelector('.check').scrollIntoView({behavior:'smooth'});
 }
 $('lookSel').innerHTML=LOOKS.map((l,i)=>`<option value="${i}">${esc(l.t)}</option>`).join('');
-$('lookSel').addEventListener('change',()=>{const l=LOOKS[+$('lookSel').value];$('modeSel').value=l.cat;castOptions();stage()});
-$('modeSel').addEventListener('change',()=>{castOptions();stage()});
+$('lookSel').addEventListener('change',()=>{const l=LOOKS[+$('lookSel').value];$('modeSel').value=l.cat;castOptions(true);stage()});
+$('modeSel').addEventListener('change',()=>{castOptions(true);stage()});
 $('castSel').addEventListener('change',stage);
 $('modeSel').value=LOOKS[0].cat;castOptions();stage();render();
 </script>
