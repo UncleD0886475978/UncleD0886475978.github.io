@@ -1645,6 +1645,37 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
  .brand img{width:46px;height:46px}
 }
 
+/* v23 pretty polish (Lovable out of credits; done direct) */
+html{scroll-behavior:smooth}
+body{background:radial-gradient(1200px 600px at 80% -10%,rgba(10,122,92,.28),transparent 60%),radial-gradient(900px 500px at 0% 30%,rgba(200,164,90,.12),transparent 55%),#050807}
+.announcement{background:linear-gradient(90deg,#043d2e,#0a7a5c,#043d2e);letter-spacing:2px}
+.site-header{backdrop-filter:blur(14px);background:rgba(5,10,8,.82);border-bottom:1px solid rgba(200,164,90,.35);box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.brand img{box-shadow:0 0 0 2px rgba(200,164,90,.55),0 0 24px rgba(200,164,90,.35)}
+.hero{border-bottom:1px solid rgba(200,164,90,.3)}
+.hero h1{text-shadow:0 4px 40px rgba(0,0,0,.6)}
+.hero-image{filter:saturate(1.08) contrast(1.03)}
+.buy-button{background:linear-gradient(135deg,#0a9a72,#05684e);border-radius:999px;box-shadow:0 10px 26px rgba(10,154,114,.35);transition:transform .2s,box-shadow .2s}
+.buy-button:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(10,154,114,.45)}
+.add-cart-button{border-radius:999px;transition:all .2s}
+.add-cart-button:hover{background:rgba(200,164,90,.16);transform:translateY(-2px)}
+.category-card{background:linear-gradient(160deg,rgba(10,122,92,.34),rgba(5,10,8,.92) 62%);border:1px solid rgba(200,164,90,.38);border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.4);transition:transform .25s,border-color .25s,box-shadow .25s}
+.category-card:nth-child(3n+2){background:linear-gradient(160deg,rgba(200,164,90,.30),rgba(5,10,8,.92) 62%)}
+.category-card:nth-child(3n){background:linear-gradient(160deg,rgba(20,90,70,.5),rgba(60,45,10,.55) 130%)}
+.category-card:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 22px 44px rgba(0,0,0,.55),0 0 24px rgba(200,164,90,.22)}
+.product-card{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(200,164,90,.28);border-radius:20px;padding:14px;box-shadow:0 16px 40px rgba(0,0,0,.42);transition:transform .25s,box-shadow .25s,border-color .25s}
+.product-card:hover{transform:translateY(-6px);border-color:rgba(200,164,90,.65);box-shadow:0 26px 54px rgba(0,0,0,.55)}
+.product-photo{border-radius:14px;overflow:hidden;display:block;width:100%}
+.product-photo img{transition:transform .5s ease}
+.product-card:hover .product-photo img{transform:scale(1.05)}
+.product-badge{background:rgba(4,61,46,.92);color:#f3d98b;border:1px solid rgba(200,164,90,.5);border-radius:999px;padding:4px 10px}
+.group-head h3{background:linear-gradient(90deg,#f6ead0,#c8a45a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.group-head{border-bottom:1px solid rgba(200,164,90,.25);padding-bottom:10px}
+.values-strip{background:linear-gradient(90deg,rgba(10,122,92,.22),rgba(200,164,90,.14),rgba(10,122,92,.22));border-block:1px solid rgba(200,164,90,.3)}
+.sheet{border-left:1px solid rgba(200,164,90,.45);box-shadow:-24px 0 60px rgba(0,0,0,.6)}
+dialog{border-radius:22px;border-color:rgba(200,164,90,.45);box-shadow:0 40px 100px rgba(0,0,0,.7)}
+footer{border-top:1px solid rgba(200,164,90,.3);background:linear-gradient(180deg,transparent,rgba(4,61,46,.35))}
+@media(max-width:600px){.hero-image{height:380px;border-radius:0 0 28px 28px}.product-card{border-radius:16px;padding:10px}.category-card{border-radius:14px}}
+
 </style></head><body>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="announcement"><span></span><span>Made with purpose. Worn with pride.</span><span class="announcement-divider"></span><span>Something meaningful is coming.</span></div>
