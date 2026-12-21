@@ -60,22 +60,23 @@ td{padding:13px 18px;border-bottom:1px solid #2b2b4d}td:last-child{text-align:ri
 footer{text-align:center;padding:44px 18px;font-family:system-ui;opacity:.85}
 .bigfoot{font-size:clamp(40px,9vw,90px);font-family:Georgia;opacity:1;color:#e8c476}
 </style></head><body>
-<header><b><img id="logoimg" style="width:42px;height:42px;border-radius:50%;vertical-align:middle;margin-right:8px">HOPES &amp; DREAMZ</b><nav><a href="#shop">Shop</a><a href="#story">Story</a><a href="#collections">Collections</a><a href="#prices">Prices</a></nav></header>
+<div style="background:#14532d;text-align:center;padding:8px;font-family:system-ui;font-weight:700;position:relative;z-index:21">Made with purpose. Worn with pride.</div><header style="top:34px;background:rgba(5,5,5,.92)"><b><img id="logoimg" style="width:42px;height:42px;border-radius:50%;vertical-align:middle;margin-right:8px">HOPES &amp; DREAMZ</b><nav><a href="#shop">Shop</a><a href="#story">Story</a><a href="#collections">Collections</a><a href="#prices">Prices</a></nav></header>
 <div class="hero"><div class="collage" id="collage"></div>
 <div class="kick">FAITH · FAMILY · FUTURE</div>
-<h1>WEAR YOUR<br><em>STORY.</em></h1>
-<p>Africa pride. Nurse life. Gym queens. Faith and funny quotes. ~1,300 designs — your garment color, your print color, same price every size.</p>
+<h1>WEAR WHAT<br>YOU <em>BELIEVE</em></h1>
+<p>Faith and funny quotes. Africa pride, nurse life, gym queens — made with meaning. ~1,300 designs — your garment color, your print color, same price every size.</p>
 <div><a class="btn" href="#shop">Shop the preview</a><a class="btn ghost" href="https://q4gark-ih.myshopify.com">Official store</a></div>
 <div class="count sans">Grand opening in <span id="cd">…</span></div></div>
 <div class="ticker"><div id="tick"></div></div>
-<section id="shop"><h2 class="reveal">Featured <em>drops</em></h2><p class="sub reveal">Tap any product for a closer look. Every section below — full ~1,300 at opening. Checkout opens January 2027.</p>
+<section><h2>Find your kind of <em>expression.</em></h2><p class="sub">African pride · Faith &amp; family · Self-expression · Meaningful gifts</p><div class="grid" id="tiles"></div></section>
+<section id="shop"><h2 class="reveal">Made with <em>meaning.</em></h2><p class="sub reveal">Tap any product for a closer look. Every section below — full ~1,300 at opening. Checkout opens January 2027.</p>
 <div class="filters" id="filters"></div><div class="grid" id="grid"></div></section>
 <section id="story"><div class="story"><img id="storyimg" class="reveal" alt="Africa Unite canvas">
-<div class="reveal"><h2>54 flags.<br><em>One Africa.</em></h2><p>Our Africa Unite line rings the continent with all 54 real flags — checked one by one. Hoodies, tees and canvas wall art for the diaspora home, the barbershop, the church hall, the office.</p><p style="margin-top:12px">Every country also gets its own line: two phrases, seven products, Ghana-style tops and Angola-style hats — plus 20% off around your Independence Day.</p></div></div></section>
+<div class="reveal"><h2>Many flags.<br><em>One Africa.</em></h2><p>Our Africa Unite line rings the continent with all 54 real flags — checked one by one. Hoodies, tees and canvas wall art for the diaspora home, the barbershop, the church hall, the office.</p><p style="margin-top:12px">Every country also gets its own line: two phrases, seven products, Ghana-style tops and Angola-style hats — plus 20% off around your Independence Day.</p></div></div></section>
 <section id="collections"><h2 class="reveal">Every <em>collection</em></h2><p class="sub reveal">One store. Every crew.</p><div id="cats"></div></section>
 <section id="prices"><h2 class="reveal">Honest <em>prices</em></h2><p class="sub reveal">Market price minus a dollar. Same price every size.</p><table id="prices"></table>
 <p class="sans" style="margin-top:16px">Launch deals: <b>15% first order (WELCOME15)</b> · Buy 2 get 15% off · Buy 3+ get 20% off · Free shipping $50+</p></section>
-<footer><div class="bigfoot">Hopes &amp; Dreamz</div><p>Made with love · Africa Unite · Grand opening January 2027</p></footer>
+<section style="text-align:center"><h2>Be part of <em>the dream.</em></h2><p class="sub">A small family. A beautiful big dream. Every order includes our logo thank-you card.</p></section><footer><div class="bigfoot">Hopes &amp; Dreamz</div><p>Made with love · Africa Unite · Grand opening January 2027</p></footer>
 <div class="modal" id="modal"><div class="sheet"><img id="mimg"><div class="in"><div class="cat" id="mcat"></div><h3 id="mname" style="font-size:26px;margin:6px 0"></h3><div class="price" id="mprice"></div>
 <p style="margin:14px 0 4px"><b>Garment color</b></p><div class="swatches" id="gsw"></div>
 <p style="margin:10px 0 4px"><b>Print color</b></p><div class="swatches" id="psw"></div>
@@ -103,6 +104,7 @@ function sw(id){document.getElementById(id).innerHTML=cols.map((c,i)=>`<span cla
 function openM(i){const p=D.products[i];mimg.src=p.img;mcat.textContent=p.cat;mname.textContent=p.name;mprice.textContent='$'+p.price.toFixed(2);sw('gsw');sw('psw');modal.classList.add('open')}
 function closeM(){modal.classList.remove('open')}
 modal.onclick=e=>{if(e.target==modal)closeM()};
+document.getElementById('tiles').innerHTML=['Africa','Faith','Humor','IT','Nurse & CNA','Teacher','Gym','Law Enforcement','Kids','Pets','Valentine','Parent'].map(c=>`<div class="card" style="padding:26px;text-align:center" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})"><h3 style="font-size:24px">${c}</h3><small class="sans">Made for you</small></div>`).join('');
 document.getElementById('cats').innerHTML=D.cats.map(c=>`<div class="catrow reveal"><div><h3>${c[0]}</h3><small>${c[1]}</small></div><b>${c[2]?c[2]+' designs':'→'}</b></div>`).join('');
 document.getElementById('prices').innerHTML=D.prices.map(p=>`<tr><td>${p[0]}</td><td>$${p[1].toFixed(2)}</td></tr>`).join('');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
