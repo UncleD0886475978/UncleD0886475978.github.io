@@ -1611,6 +1611,26 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
 .thank-icon .icon-svg{width:34px;height:34px;color:var(--gold)}
 .bag-empty .icon-svg{width:45px;height:45px;color:var(--gold)}
 .product-photo img{image-rendering:auto}
+.buy-button{width:100%;margin-top:12px;background:var(--primary,#0a7a5c);color:#fff;border:0;padding:13px 18px;font-weight:700;letter-spacing:.4px;cursor:pointer;border-radius:4px;font-size:15px}
+.buy-button:hover{filter:brightness(1.12)}
+.bag-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--border)}
+.bag-item img{width:64px;height:64px;object-fit:cover;border-radius:6px}
+.bag-item h4{margin:0 0 4px;font-size:15px}.bag-item p{margin:2px 0;color:var(--muted-foreground);font-size:13px}
+.bag-remove{background:none;border:0;color:var(--gold);cursor:pointer;padding:2px 0;font-size:13px}
+.bag-total{display:flex;justify-content:space-between;font-size:18px;font-weight:700;padding:16px 0}
+.checkout-note{font-size:12px;color:var(--muted-foreground);text-align:center;margin-top:10px}
+.buy-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.buy-row .buy-button{margin-top:0}
+.add-cart-button{width:100%;background:transparent;color:var(--gold);border:1px solid var(--gold);padding:13px 10px;font-weight:700;letter-spacing:.4px;cursor:pointer;border-radius:4px;font-size:15px}
+.add-cart-button:hover{background:rgba(200,164,90,.12)}
+.qty-row{display:inline-flex;align-items:center;gap:10px;margin-top:6px}
+.qty-row button{width:28px;height:28px;border:1px solid var(--border);background:transparent;color:var(--foreground);cursor:pointer;border-radius:4px;font-size:16px}
+.ship-progress{height:8px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.ship-progress i{display:block;height:100%;background:var(--primary,#0a7a5c)}
+.ship-note,.discount-note{font-size:13px;color:var(--muted-foreground);margin:6px 0}
+.discount-note{color:var(--gold)}
+#cart-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--card);color:var(--foreground);border:1px solid var(--gold);padding:12px 20px;border-radius:8px;z-index:80;transition:transform .3s;font-size:14px}
+#cart-toast.show{transform:translateX(-50%)}
 @media(max-width:600px){
  .hero{display:flex;flex-direction:column;min-height:0}
  .hero-content{order:1;padding:42px 25px 28px}
@@ -1656,7 +1676,7 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
 <section id="featured" class="section featured-section">
 <div class="section-header"><div><div class="eyebrow">GOOD ENERGY. GREAT EVERYDAY PIECES.</div><h2 id="feat-title">Made with meaning.</h2></div>
 <div class="collection-filter" id="filters"></div></div>
-<p class="preview-note">A first look at what’s coming. Sample designs and apparel prices shown for preview. <span id="count-note"></span></p>
+<p class="preview-note">A first look at what’s coming. Pick your size and colors, tap Buy Now, and check out on Shopify. <span id="count-note"></span></p>
 <div class="product-grid" id="grid"></div>
 <div id="empty"></div>
 </section>
@@ -1676,7 +1696,7 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
 <h2>More than art.<br><em>A daily reminder.</em></h2>
 <p>Faith for your space. Pride for your home. Make room for something that means something with our canvas wall art.</p>
 <fieldset class="canvas-sizes"><legend>FIND YOUR PERFECT SIZE <span>(INCHES)</span></legend><div id="canvas-sizes"></div></fieldset>
-<div class="canvas-purchase"><strong id="canvas-price">$64.99</strong><button class="button outline-button" disabled>Coming Soon <svg class="icon-svg arrow-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></button></div></div>
+<div class="canvas-purchase"><strong id="canvas-price">$64.99</strong><button class="add-cart-button" style="width:auto" onclick="addCanvasToCart()">Add to Cart</button><button class="button primary-button" onclick="buyCanvas()">Buy Now <svg class="icon-svg arrow-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></button></div></div>
 <div class="canvas-image"><img id="canvasimg" alt="Africa Unite canvas displayed in a warm contemporary home" loading="lazy">
 <div class="canvas-image-label"><span>AFRICA UNITE</span><small>Your heritage. Beautifully at home.</small></div></div>
 </section>
@@ -1710,11 +1730,12 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
 </div><div class="footer-bottom"><span>© <span id="yr"></span> Hopes &amp; Dreamz. All rights reserved.</span>
 <span>FAITH | FAMILY | FUTURE</span><span>Made with love. Rooted in Liberia.</span></div></footer>
 
+<div id="cart-toast" role="status"></div>
 <div class="scrim" id="scrim" onclick="closeSheets()"></div>
 <aside class="sheet" id="menu-sheet"><button class="close-x" onclick="closeSheets()" aria-label="Close">Close</button><h2>Hopes &amp; Dreamz</h2><p class="sheet-desc">Faith · Family · Future</p><nav class="mobile-nav" id="mobilenav"></nav></aside>
-<aside class="sheet" id="bag-sheet"><button class="close-x" onclick="closeSheets()" aria-label="Close">Close</button><h2>Your shopping bag</h2><p class="sheet-desc">Our collection is getting ready for you.</p>
-<div class="bag-empty"><div><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h15l-1.5 13h-12z"/><path d="M6 7l-1-3H2"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></div><h3>Good things are coming.</h3><p>Purchases aren’t available yet. Browse our previews and join the newsletter for launch updates.</p>
-<a class="button primary-button" href="#contact" onclick="closeSheets()">Keep me in the loop <svg class="icon-svg arrow-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></aside>
+<aside class="sheet" id="bag-sheet"><button class="close-x" onclick="closeSheets()" aria-label="Close">Close</button><h2>Your shopping bag</h2><p class="sheet-desc">Review your picks, then check out on Shopify.</p>
+<div id="bag-items"></div>
+<div id="bag-foot"></div></aside>
 
 <dialog id="productdlg" class="product-dialog"></dialog>
 <dialog id="countrydlg" class="country-dialog">
@@ -1743,7 +1764,7 @@ function card(p){const i=D.products.indexOf(p);return `<article class="product-c
 <div class="product-info"><div class="product-type">${p.type}</div><div class="product-name"><h3><button onclick="preview(${i})">${p.name}</button></h3><span>${p.type=='Canvas Wall Art'?'From ':''}$${p.price.toFixed(2)}</span></div>
 <div class="swatch-row"><i class="swatch swatch-black"></i><i class="swatch swatch-cream"></i><i class="swatch swatch-green"></i><small>Your color. Your story.</small></div>
 <p>${(p.type.includes('Tee')||p.type=='Hoodie'||p.type=='Workout Set'||p.type=='Leggings')?'Choose your garment color and print color - all sizes same price':p.type=='Canvas Wall Art'?'Choose your canvas size - priced by size':'Choose your color and print color'}</p>
-<button disabled class="coming-button">Coming Soon <svg class="icon-svg arrow-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></button></div></article>`}
+<div class="buy-row"><button class="add-cart-button" onclick="addCardToCart(${i})">Add to Cart</button><button class="buy-button" onclick="preview(${i})">Buy Now</button></div></div></article>`}
 function render(){renderCats();renderFilters();
 $('feat-title').textContent=cur?cur+' Collection':'Made with meaning.';
 const shown=D.products.filter(p=>matches(p,cur));
@@ -1753,18 +1774,20 @@ $('empty').innerHTML='';
 const groups={};shown.forEach(p=>{(groups[p.cat]=groups[p.cat]||[]).push(p)});
 $('grid').innerHTML=Object.entries(groups).map(([c,list])=>`<div class="group-head"><h3>${c}</h3><span>${list.length} PRODUCTS</span></div>`+list.map(card).join('')).join('');}
 function filterCat(c){cur=c;render();document.getElementById('featured').scrollIntoView({behavior:'smooth'})}
-let sel={size:'M',garment:'Black',print:'Gold'};
-function preview(i){const p=D.products[i];sel={size:'M',garment:'Black',print:'Gold'};
+let sel={size:'M',garment:'Black',print:'Gold'};let curProduct=null;let bag=[];
+function preview(i){const p=D.products[i];curProduct=p;sel={size:'M',garment:'Black',print:'Gold'};
 const apparel=p.type.includes('Tee')||p.type=='Hoodie';
 const grp=(label,key,opts)=>`<fieldset class="option-group"><legend>${label}</legend>${opts.map(o=>`<button aria-pressed="${sel[key]==o}" onclick="pick(this,'${key}','${o}')">${o}</button>`).join('')}</fieldset>`;
 $('productdlg').innerHTML=`<img src="${p.img}" alt="${p.name}"><div><button class="close-x" onclick="this.closest('dialog').close()" aria-label="Close">Close</button>
 <div class="eyebrow">${p.cat} · PRODUCT PREVIEW</div><h2>${p.name}</h2>
-<p>${apparel?'Choose your garment color and print color - all sizes same price.':'Choose your color and print color.'} Preview only; purchases are coming soon.</p>
+<p>${apparel?'Choose your garment color and print color - all sizes same price.':'Choose your color and print color.'} Tap Buy Now to add it to your bag.</p>
 <strong class="dialog-price">$${p.price.toFixed(2)}${p.type=='Canvas Wall Art'?' and up':''}</strong>
 ${apparel?grp('Garment size','size',['S','M','L','XL','2XL','3XL'])+grp('Garment color','garment',['Black','Cream','Emerald']):''}
+${p.type=='Canvas Wall Art'?grp('Canvas size (inches)','canvasSize',D.canvasSizes.map(x=>x.size)):''}
 ${['Canvas Wall Art','Water Bottle','Gym Gloves'].includes(p.type)?'':grp('Print color','print',['Gold','White','Emerald'])}
-<p class="preview-note">Options are a planning preview. The image shows the sample design.</p>
-<button class="button primary-button full-width" disabled>Coming Soon</button></div>`;
+<p class="preview-note">The image shows the sample design. Your color choices are made to order.</p>
+<div class="buy-row"><button class="add-cart-button" onclick="addToBag(false)">Add to Cart</button><button class="buy-button" onclick="addToBag(true)">Buy Now — $${p.price.toFixed(2)}</button></div>
+<p class="checkout-note">Checkout opens January 2027 on Shopify</p></div>`;
 $('productdlg').showModal();}
 function pick(el,key,val){sel[key]=val;el.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===el))}
 let csize='16×16';
@@ -1776,5 +1799,36 @@ function openSheet(which){closeSheets();$(which+'-sheet').classList.add('open');
 function closeSheets(){document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('open'));$('scrim').classList.remove('open')}
 $('newsform').addEventListener('submit',e=>{e.preventDefault();const v=$('newsletter-email').value.trim();
 $('news-status').textContent=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?'Thank you! Newsletter signup opens at our January 2027 launch — check back soon.':'Please enter a valid email address.';});
+function bagOptions(p){const o=[];const apparel=p.type.includes('Tee')||p.type=='Hoodie';
+if(apparel)o.push('Size '+sel.size,sel.garment+' garment');
+if(!['Canvas Wall Art','Water Bottle','Gym Gloves'].includes(p.type))o.push(sel.print+' print');
+if(p.type=='Canvas Wall Art')o.push('Size '+(sel.canvasSize||'16×16'));
+return o.join(' · ')}
+function pushBag(item){const ex=bag.find(b=>b.name==item.name&&b.opts==item.opts&&b.price==item.price);
+if(ex)ex.qty++;else bag.push({...item,qty:1});renderBag();}
+function toast(msg){const t=$('cart-toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200)}
+function addToBag(open){const p=curProduct;if(!p)return;
+const price=p.type=='Canvas Wall Art'?D.canvasSizes.find(x=>x.size==(sel.canvasSize||'16×16')).price:p.price;
+pushBag({name:p.name,type:p.type,price:price,img:p.img,opts:bagOptions(p)});
+$('productdlg').close();
+if(open)openSheet('bag');else toast(p.name+' added to cart');}
+function addCardToCart(i){const p=D.products[i];sel={size:'M',garment:'Black',print:'Gold'};
+pushBag({name:p.name,type:p.type,price:p.price,img:p.img,opts:bagOptions(p)});
+toast(p.name+' added to cart');}
+function canvasItem(){const s=D.canvasSizes.find(x=>x.size==csize);
+return{name:'Africa Unite Canvas',type:'Canvas Wall Art',price:s.price,img:D.canvas,opts:'Size '+csize}}
+function buyCanvas(){pushBag(canvasItem());openSheet('bag');}
+function addCanvasToCart(){pushBag(canvasItem());toast('Africa Unite Canvas added to cart');}
+function removeBag(i){bag.splice(i,1);renderBag()}
+function changeQty(i,d){bag[i].qty+=d;if(bag[i].qty<1)bag.splice(i,1);renderBag()}
+function renderBag(){const count=bag.reduce((a,b)=>a+b.qty,0);
+document.querySelector('.bag-count').textContent=count;
+if(!bag.length){$('bag-items').innerHTML='<div class="bag-empty"><h3>Your bag is empty.</h3><p>Tap Add to Cart or Buy Now on any product.</p></div>';$('bag-foot').innerHTML='';return}
+$('bag-items').innerHTML=bag.map((b,i)=>`<div class="bag-item"><img src="${b.img}" alt="${b.name}"><div><h4>${b.name}</h4><p>${b.type}${b.opts?' · '+b.opts:''}</p><p><strong>$${(b.price*b.qty).toFixed(2)}</strong>${b.qty>1?' ($'+b.price.toFixed(2)+' each)':''}</p><span class="qty-row"><button onclick="changeQty(${i},-1)" aria-label="Decrease quantity">−</button><span>${b.qty}</span><button onclick="changeQty(${i},1)" aria-label="Increase quantity">+</button></span> <button class="bag-remove" onclick="removeBag(${i})">Remove</button></div></div>`).join('');
+const subtotal=bag.reduce((a,b)=>a+b.price*b.qty,0);
+const pct=Math.min(100,subtotal/50*100);
+const ship=subtotal>=50?'You unlocked FREE shipping (orders $50+)':'Add $'+(50-subtotal).toFixed(2)+' more for free shipping ($50+)';
+$('bag-foot').innerHTML=`<div class="bag-total"><span>Subtotal</span><span>$${subtotal.toFixed(2)}</span></div><div class="ship-progress"><i style="width:${pct}%"></i></div><p class="ship-note">${ship}</p><p class="discount-note">Use code WELCOME15 for 15% off at checkout</p><a class="button primary-button full-width" style="display:block;text-align:center" href="https://q4gark-ih.myshopify.com" target="_blank" rel="noopener">Checkout on Shopify</a><p class="checkout-note">Checkout opens January 2027 on Shopify</p>`;}
+renderBag();
 render();renderCanvas();renderCountries();
 </script></body></html>
