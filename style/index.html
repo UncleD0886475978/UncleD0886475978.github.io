@@ -31,9 +31,10 @@ a{color:var(--gold)}
 .check{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
 .row{display:grid;grid-template-columns:1fr;gap:10px}
 @media(min-width:700px){.row{grid-template-columns:1fr 1fr 1fr}}
-.stage{display:flex;justify-content:center;gap:8px;background:radial-gradient(ellipse at 50% 30%,#262035,#120f1a 75%);border-radius:14px;padding:18px 8px;margin-top:14px;min-height:340px}
-.fig{text-align:center}.fig svg{height:320px;width:auto;max-width:44vw}
-.fig figcaption{color:var(--muted);font-size:13px;margin-top:6px;max-width:220px}
+.stage{display:flex;justify-content:center;align-items:flex-start;gap:4px;background:radial-gradient(ellipse at 50% 26%,#2b2340,#120f1a 78%);border:1px solid var(--line);border-radius:14px;padding:18px 6px 12px;margin-top:14px;min-height:380px;overflow:hidden}
+.stage.couples .fig{margin:0 -16px}
+.fig{flex:1 1 0;min-width:0;margin:0;text-align:center}.fig svg{height:350px;width:auto;max-width:100%}
+.fig figcaption{color:var(--muted);font-size:13px;line-height:1.4;margin-top:8px;padding:0 8px;max-width:100%;overflow-wrap:break-word}
 footer{text-align:center;color:var(--muted);margin-top:44px;font-style:italic}
 .count{color:var(--muted);font-size:14px}
 </style>
@@ -101,41 +102,227 @@ function garment(l){
  if(s.includes('dress')||s.includes('sundress'))return'dress';
  return'trousers';
 }
+/* Elegant fashion-illustration characters (inline SVG) */
+let __uid=0;
+function shade(hex,amt){ // amt -100..100
+ const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;
+ const t=amt<0?0:255,p=Math.abs(amt)/100;
+ r=Math.round(r+(t-r)*p);g=Math.round(g+(t-g)*p);b=Math.round(b+(t-b)*p);
+ return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1);
+}
+function grad(id,c1,c2,c3){return `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${c1}"/><stop offset=".45" stop-color="${c2}"/><stop offset="1" stop-color="${c3}"/></linearGradient>`}
+function clothGrad(id,hex){return grad(id,shade(hex,-28),shade(hex,14),shade(hex,-38))}
+function skinGrad(id,hex){return grad(id,shade(hex,-16),shade(hex,10),shade(hex,-24))}
+
+function womanFace(skin,hair,u){
+ const lip=shade(skin,-38), blush=shade(skin,-6);
+ return `
+ <!-- neck -->
+ <path d="M101 66 L101 92 Q110 98 119 92 L119 66 Q110 74 101 66Z" fill="url(#sk${u})"/>
+ <path d="M101 66 Q110 74 119 66 L119 78 Q110 85 101 78Z" fill="${shade(skin,-26)}" opacity=".55"/>
+ <!-- ears + gold hoops -->
+ <ellipse cx="88.5" cy="52" rx="4" ry="6.5" fill="${shade(skin,-8)}"/>
+ <ellipse cx="131.5" cy="52" rx="4" ry="6.5" fill="${shade(skin,-8)}"/>
+ <circle cx="87" cy="66" r="6.5" fill="none" stroke="#d9b64a" stroke-width="2.2"/>
+ <circle cx="133" cy="66" r="6.5" fill="none" stroke="#d9b64a" stroke-width="2.2"/>
+ <!-- face -->
+ <path d="M110 22 C126 22 132 34 131.5 48 C131 63 124 76 110 79 C96 76 89 63 88.5 48 C88 34 94 22 110 22Z" fill="url(#sk${u})"/>
+ <path d="M88.5 48 C89 63 96 76 110 79 C101 76 94 64 93.5 48 C93 36 97 26 104 22.5 C94 24 88 34 88.5 48Z" fill="${shade(skin,12)}" opacity=".5"/>
+ <ellipse cx="96" cy="60" rx="6" ry="3.6" fill="${blush}" opacity=".45"/>
+ <ellipse cx="124" cy="60" rx="6" ry="3.6" fill="${blush}" opacity=".45"/>
+ <!-- brows -->
+ <path d="M93 42 Q99.5 38.4 106 41.4" stroke="${shade(hair,6)}" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+ <path d="M114 41.4 Q120.5 38.4 127 42" stroke="${shade(hair,6)}" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+ <!-- eyes -->
+ <path d="M93.5 48.5 Q99.5 44.6 105.5 48.5 Q99.5 51.6 93.5 48.5Z" fill="#fff8f2"/>
+ <path d="M114.5 48.5 Q120.5 44.6 126.5 48.5 Q120.5 51.6 114.5 48.5Z" fill="#fff8f2"/>
+ <circle cx="99.5" cy="48.2" r="2.9" fill="#4a2c17"/><circle cx="120.5" cy="48.2" r="2.9" fill="#4a2c17"/>
+ <circle cx="99.5" cy="48.2" r="1.45" fill="#140b06"/><circle cx="120.5" cy="48.2" r="1.45" fill="#140b06"/>
+ <circle cx="100.5" cy="47.2" r=".85" fill="#fff"/><circle cx="121.5" cy="47.2" r=".85" fill="#fff"/>
+ <path d="M92.8 48.8 Q99.5 43.8 106.2 48.4 L108.4 46.8" stroke="#1c110a" stroke-width="2" fill="none" stroke-linecap="round"/>
+ <path d="M113.8 48.4 Q120.5 43.8 127.2 48.8 L129.4 47.2" stroke="#1c110a" stroke-width="2" fill="none" stroke-linecap="round"/>
+ <path d="M94.5 50.6 Q99.5 52.6 104.5 50.6" stroke="${shade(skin,-34)}" stroke-width="1" fill="none" opacity=".7"/>
+ <path d="M115.5 50.6 Q120.5 52.6 125.5 50.6" stroke="${shade(skin,-34)}" stroke-width="1" fill="none" opacity=".7"/>
+ <!-- nose -->
+ <path d="M110 50 L108.2 59 Q110 61 112 59.6" stroke="${shade(skin,-30)}" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+ <!-- lips -->
+ <path d="M101.5 67.5 Q106 64.6 110 66.8 Q114 64.6 118.5 67.5 Q114.5 72.6 110 72.6 Q105.5 72.6 101.5 67.5Z" fill="${lip}"/>
+ <path d="M103.5 67.8 Q110 69.4 116.5 67.8" stroke="${shade(lip,-30)}" stroke-width="1" fill="none"/>
+ <ellipse cx="110" cy="70.6" rx="3.4" ry="1.1" fill="${shade(lip,26)}" opacity=".8"/>`;
+}
+function womanHairBack(hair,u){
+ return `<path d="M110 10 C82 10 68 30 70 58 C71 78 64 92 68 112 C71 128 62 140 68 158 C73 173 66 188 74 202 C82 190 84 176 82 160 L86 96 C84 66 88 34 110 30 C132 34 136 66 134 96 L138 160 C136 176 138 190 146 202 C154 188 147 173 152 158 C158 140 149 128 152 112 C156 92 149 78 150 58 C152 30 138 10 110 10Z" fill="url(#hr${u})"/>`;
+}
+function womanHairFront(hair,u){
+ const hi=shade(hair,34);
+ return `
+ <path d="M110 14 C92 14 84 28 85 46 C86 34 94 24 106 21 C98 30 94 42 95 56 C90 44 91 30 97 20 C88 26 84 40 86 58 L88 118 C84 96 80 70 84 44 C87 24 96 12 110 12 C124 12 133 24 136 44 C140 70 136 96 132 118 L134 58 C136 40 132 26 123 20 C129 30 130 44 125 56 C126 42 122 30 114 21 C126 24 134 34 135 46 C136 28 128 14 110 14Z" fill="url(#hr${u})"/>
+ <path d="M91 34 C88 52 88 72 90 92" stroke="${hi}" stroke-width="2.2" fill="none" opacity=".4" stroke-linecap="round"/>
+ <path d="M129 34 C132 52 132 72 130 92" stroke="${hi}" stroke-width="2.2" fill="none" opacity=".4" stroke-linecap="round"/>
+ <path d="M99 19 C94 26 92 36 93 48" stroke="${hi}" stroke-width="2" fill="none" opacity=".45" stroke-linecap="round"/>
+ <path d="M121 19 C126 26 128 36 127 48" stroke="${hi}" stroke-width="2" fill="none" opacity=".45" stroke-linecap="round"/>`;
+}
+function womanLegs(skin,u,hemY){
+ // legs from hips (y~196) to ankles 382; drawn full, garments cover top
+ return `
+ <path d="M88 190 C86 236 88 272 92 306 C94 330 93 356 94 380 L106 380 C106 348 105 322 104 296 C103 262 104 226 106 196Z" fill="url(#sk${u})"/>
+ <path d="M114 196 C116 226 117 262 116 296 C115 322 114 348 114 380 L126 380 C127 356 126 330 128 306 C132 272 134 236 132 190Z" fill="url(#sk${u})"/>
+ <path d="M92 306 C94 330 93 356 94 380 L99 380 C98 352 97 328 96 304Z" fill="${shade(skin,-18)}" opacity=".5"/>
+ <path d="M128 306 C126 330 127 356 126 380 L121 380 C122 352 123 328 124 304Z" fill="${shade(skin,-18)}" opacity=".5"/>`;
+}
+function heels(color){
+ return `
+ <path d="M93 378 L107 378 L109 388 L114 396 Q115 399 111 399 L95 399 Q92 388 93 378Z" fill="${color}"/>
+ <path d="M95.5 394 L98.5 394 L98 406 L95.8 406Z" fill="${shade(color,-20)}"/>
+ <path d="M113 378 L127 378 L128 388 L134 396 Q135 399 131 399 L115 399 Q112 388 113 378Z" fill="${color}"/>
+ <path d="M125.5 394 L128.5 394 L129 406 L126.8 406Z" fill="${shade(color,-20)}"/>
+ <path d="M94 382 Q100 386 107 382" stroke="${shade(color,42)}" stroke-width="1.6" fill="none"/>
+ <path d="M114 382 Q121 386 128 382" stroke="${shade(color,42)}" stroke-width="1.6" fill="none"/>`;
+}
+function womanArms(skin,u,sleeve){
+ // left arm down graceful, right arm bent holding bag
+ const sl=sleeve?`<path d="M76 96 C64 104 56 122 54 142 L72 148 C74 130 78 114 84 104Z" fill="${sleeve}"/><path d="M144 96 C156 104 164 122 166 142 L148 148 C146 130 142 114 136 104Z" fill="${sleeve}"/>`:'';
+ return `
+ <path d="M79 98 C66 110 57 134 54 162 C52 184 54 204 59 219 L69 215 C65 196 65 176 68 156 C71 134 77 116 85 106Z" fill="url(#sk${u})"/>
+ <path d="M58 218 C55 228 57 238 63 242 C69 240 72 232 71 222 L70 214Z" fill="url(#sk${u})"/>
+ <path d="M141 98 C154 110 163 132 166 156 C168 176 166 196 161 211 L151 207 C155 190 155 172 152 154 C149 134 143 116 135 106Z" fill="url(#sk${u})"/>
+ <path d="M151 206 C148 216 150 226 156 230 C162 228 165 220 163 210Z" fill="url(#sk${u})"/>
+ ${sl}`;
+}
+function handbag(color,u){
+ return `
+ <path d="M146 222 C146 208 156 200 164 200 C172 200 182 208 182 222" fill="none" stroke="${shade(color,-30)}" stroke-width="3.4"/>
+ <path d="M142 222 L186 222 L183 258 Q164 263 145 258Z" fill="url(#bag${u})"/>
+ <path d="M140 222 L188 222 L187 234 L141 234Z" fill="${shade(color,-22)}"/>
+ <rect x="157" y="230" width="14" height="9" rx="2" fill="#d9b64a"/>
+ <path d="M148 240 L146 258 M180 240 L182 258" stroke="${shade(color,-26)}" stroke-width="1.6" opacity=".7"/>`;
+}
+function folds(paths,color,op){return paths.map(d=>`<path d="${d}" stroke="${color}" stroke-width="1.7" fill="none" opacity="${op||.35}" stroke-linecap="round"/>`).join('')}
+
 function woman(skin,hair,top,bottom,kind){
- let lower='';
- if(kind==='gown')lower=`<path d="M70 118 L58 300 L142 300 L130 118 Q100 132 70 118Z" fill="${top}"/><path d="M100 132 L92 300 L108 300Z" fill="${bottom}" opacity=".55"/>`;
- else if(kind==='dress')lower=`<path d="M72 116 L56 238 Q100 252 144 238 L128 116 Q100 128 72 116Z" fill="${top}"/><rect x="84" y="240" width="11" height="52" fill="${skin}"/><rect x="105" y="240" width="11" height="52" fill="${skin}"/>`;
- else if(kind==='skirt')lower=`<path d="M74 142 L58 262 Q100 276 142 262 L126 142Z" fill="${bottom}"/><rect x="84" y="262" width="11" height="34" fill="${skin}"/><rect x="105" y="262" width="11" height="34" fill="${skin}"/>`;
- else if(kind==='shortskirt')lower=`<path d="M74 142 L62 196 Q100 206 138 196 L126 142Z" fill="${bottom}"/><rect x="84" y="198" width="11" height="96" fill="${skin}"/><rect x="105" y="198" width="11" height="96" fill="${skin}"/>`;
- else lower=`<path d="M76 142 L72 296 L94 296 L99 180 L104 296 L126 296 L124 142Z" fill="${bottom}"/>`;
- const torso=(kind==='gown'||kind==='dress')?'':`<path d="M72 84 Q100 72 128 84 L126 146 Q100 154 74 146Z" fill="${top}"/>`;
- const bodice=(kind==='gown'||kind==='dress')?`<path d="M74 86 Q100 76 126 86 L128 120 Q100 132 72 120Z" fill="${top}"/>`:'';
- return `<svg viewBox="0 0 200 320" role="img" aria-label="Woman character">
- <path d="M62 30 Q100 2 138 30 L146 128 Q100 112 54 128Z" fill="${hair}"/>
- <circle cx="100" cy="46" r="24" fill="${skin}"/>
- <circle cx="91" cy="44" r="2.4" fill="#241a12"/><circle cx="109" cy="44" r="2.4" fill="#241a12"/>
- <path d="M91 56 Q100 62 109 56" stroke="#8a4b3a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
- <circle cx="74" cy="58" r="4" fill="none" stroke="#c9a227" stroke-width="2"/><circle cx="126" cy="58" r="4" fill="none" stroke="#c9a227" stroke-width="2"/>
- <path d="M74 88 L52 168" stroke="${skin}" stroke-width="13" stroke-linecap="round"/>
- <path d="M126 88 L148 168" stroke="${skin}" stroke-width="13" stroke-linecap="round"/>
- ${bodice}${torso}${lower}
- <path d="M78 296 L96 296 L96 306 L72 306Z" fill="#1c1712"/><path d="M104 296 L122 296 L128 306 L104 306Z" fill="#1c1712"/>
- <rect x="140" y="164" width="30" height="24" rx="4" fill="${bottom}" stroke="#c9a227"/>
+ const u=++__uid;
+ const dark=shade(top,-34), lite=shade(top,30);
+ let garmentSvg='', bagColor=bottom, shoe='#2a1d14';
+ const shoulders=`<path d="M84 92 Q110 82 136 92 L140 118 Q110 128 80 118Z" fill="url(#sk${u})"/>`;
+ if(kind==='gown'){
+  garmentSvg=`
+  <path d="M82 104 Q110 118 138 104 C140 128 136 148 130 166 C142 184 146 206 144 232 C142 268 150 312 162 356 Q164 372 158 378 L128 378 C124 340 120 300 118 262 C112 300 104 340 96 378 L64 378 Q58 368 62 350 C72 308 78 268 76 232 C74 206 78 184 90 166 C84 148 80 128 82 104Z" fill="url(#top${u})"/>
+  <path d="M82 104 Q110 118 138 104 L137 116 Q110 129 83 116Z" fill="${shade(top,-18)}"/>
+  <path d="M90 166 Q110 176 130 166 L132 178 Q110 188 88 178Z" fill="${shade(bottom,-6)}" opacity=".9"/>
+  ${folds(['M96 190 C92 240 88 300 84 360','M124 190 C128 240 134 300 142 358','M110 196 C110 250 110 310 108 366'],dark,.4)}
+  ${folds(['M102 190 C100 240 98 300 96 356','M118 196 C120 246 124 302 130 354'],lite,.35)}
+  <circle cx="85" cy="106" r="7" fill="${shade(bottom,-4)}"/><circle cx="78.5" cy="112" r="5.2" fill="${shade(bottom,-16)}"/><circle cx="91.5" cy="112" r="5.2" fill="${shade(bottom,6)}"/><circle cx="85" cy="110" r="2.2" fill="#d9b64a"/>`;
+ }else if(kind==='dress'){
+  garmentSvg=`
+  <path d="M84 100 Q110 112 136 100 C138 126 134 146 128 162 C146 190 156 228 160 268 Q110 284 60 268 C64 228 74 190 92 162 C86 146 82 126 84 100Z" fill="url(#top${u})"/>
+  <path d="M92 162 Q110 171 128 162 L130 174 Q110 183 90 174Z" fill="${shade(bottom,-4)}"/>
+  ${folds(['M96 182 C90 212 84 240 80 264','M110 186 C110 216 110 244 110 270','M124 182 C130 212 136 240 140 264'],dark,.38)}
+  ${folds(['M103 184 C100 214 97 242 95 266','M117 184 C120 214 123 242 125 266'],lite,.32)}
+  <path d="M60 268 Q110 284 160 268 L160 276 Q110 292 60 276Z" fill="${shade(top,-20)}"/>`;
+ }else{
+  const isSkirt=kind==='skirt'||kind==='shortskirt';
+  const topSvg=`
+  <path d="M78 94 Q110 84 142 94 C144 122 139 144 131 162 L89 162 C81 144 76 122 78 94Z" fill="url(#top${u})"/>
+  <path d="M94 92 Q110 104 126 92 Q110 98 94 92Z" fill="${shade(top,-24)}"/>
+  ${folds(['M94 116 C92 132 92 146 94 158','M126 116 C128 132 128 146 126 158'],dark,.35)}
+  ${folds(['M104 112 C103 128 103 144 104 158','M116 112 C117 128 117 144 116 158'],lite,.3)}`;
+  let lowerSvg='';
+  if(kind==='shortskirt'){
+   lowerSvg=`<path d="M88 160 L132 160 C140 184 146 206 148 230 Q110 242 72 230 C74 206 80 184 88 160Z" fill="url(#bot${u})"/>
+   <path d="M88 160 L132 160 L134 172 L86 172Z" fill="${shade(bottom,-20)}"/>
+   ${folds(['M96 176 C93 194 90 212 88 228','M110 178 L110 234','M124 176 C127 194 130 212 132 228'],shade(bottom,-34),.4)}
+   <path d="M72 230 Q110 242 148 230 L148 238 Q110 250 72 238Z" fill="${shade(bottom,-16)}"/>`;
+  }else if(kind==='skirt'){
+   lowerSvg=`<path d="M88 160 L132 160 C142 200 150 252 154 306 Q152 336 146 352 Q110 362 74 352 Q68 336 66 306 C70 252 78 200 88 160Z" fill="url(#bot${u})"/>
+   <path d="M88 160 L132 160 L134 174 L86 174Z" fill="${shade(bottom,-20)}"/>
+   ${folds(['M96 180 C90 230 86 290 84 344','M110 182 C110 236 110 296 110 352','M124 180 C130 230 134 290 136 344'],shade(bottom,-34),.4)}
+   ${folds(['M103 182 C100 234 98 292 97 346','M117 182 C120 234 122 292 123 346'],shade(bottom,26),.3)}`;
+  }else{ // trousers wide-leg
+   lowerSvg=`<path d="M87 160 L133 160 C138 214 140 286 138 356 L138 376 L112 376 C111 322 110 268 110 224 C110 268 109 322 108 376 L82 376 L82 356 C80 286 82 214 87 160Z" fill="url(#bot${u})"/>
+   <path d="M87 160 L133 160 L134 174 L86 174Z" fill="${shade(bottom,-20)}"/>
+   <path d="M96 182 C95 244 95 310 96 368 M124 182 C125 244 125 310 124 368" stroke="${shade(bottom,30)}" stroke-width="2" fill="none" opacity=".45"/>
+   ${folds(['M90 190 C89 250 89 312 90 360','M130 190 C131 250 131 312 130 360'],shade(bottom,-32),.35)}`;
+  }
+  garmentSvg=topSvg+lowerSvg;
+ }
+ return `<svg viewBox="0 0 220 420" role="img" aria-label="Woman character">
+ <defs>${skinGrad('sk'+u,skin)}${grad('hr'+u,shade(hair,-10),shade(hair,26),shade(hair,-30))}${clothGrad('top'+u,top)}${clothGrad('bot'+u,bottom)}${clothGrad('bag'+u,bagColor)}</defs>
+ <ellipse cx="110" cy="406" rx="58" ry="8" fill="#000" opacity=".35"/>
+ ${womanHairBack(hair,u)}
+ ${womanLegs(skin,u)}
+ ${shoulders}
+ ${womanArms(skin,u,(kind==='gown'||kind==='dress')?'':shade(top,-8))}
+ ${garmentSvg}
+ ${handbag(bagColor,u)}
+ ${heels(shoe)}
+ ${womanFace(skin,hair,u)}
+ ${womanHairFront(hair,u)}
  </svg>`;
 }
+
+function manFace(skin,hair,u){
+ const lip=shade(skin,-30);
+ return `
+ <path d="M100 64 L100 90 Q110 96 120 90 L120 64 Q110 72 100 64Z" fill="url(#msk${u})"/>
+ <path d="M100 64 Q110 72 120 64 L120 76 Q110 83 100 76Z" fill="${shade(skin,-26)}" opacity=".55"/>
+ <ellipse cx="87.5" cy="50" rx="4" ry="6.5" fill="${shade(skin,-8)}"/>
+ <ellipse cx="132.5" cy="50" rx="4" ry="6.5" fill="${shade(skin,-8)}"/>
+ <path d="M110 20 C127 20 133 32 132.5 46 C132 62 126 75 110 78 C94 75 88 62 87.5 46 C87 32 93 20 110 20Z" fill="url(#msk${u})"/>
+ <path d="M92 62 Q96 74 110 78 Q124 74 128 62 Q124 72 110 74 Q96 72 92 62Z" fill="${shade(skin,-20)}" opacity=".5"/>
+ <path d="M92 40 Q99 36.8 106 39.6" stroke="${shade(hair,4)}" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+ <path d="M114 39.6 Q121 36.8 128 40" stroke="${shade(hair,4)}" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+ <path d="M93.5 46.5 Q99.5 42.8 105.5 46.5 Q99.5 49.4 93.5 46.5Z" fill="#fff8f2"/>
+ <path d="M114.5 46.5 Q120.5 42.8 126.5 46.5 Q120.5 49.4 114.5 46.5Z" fill="#fff8f2"/>
+ <circle cx="99.5" cy="46.2" r="2.8" fill="#3d2413"/><circle cx="120.5" cy="46.2" r="2.8" fill="#3d2413"/>
+ <circle cx="99.5" cy="46.2" r="1.4" fill="#120a05"/><circle cx="120.5" cy="46.2" r="1.4" fill="#120a05"/>
+ <circle cx="100.5" cy="45.2" r=".8" fill="#fff"/><circle cx="121.5" cy="45.2" r=".8" fill="#fff"/>
+ <path d="M93 46.8 Q99.5 42.2 106 46.4" stroke="#1c110a" stroke-width="1.9" fill="none" stroke-linecap="round"/>
+ <path d="M114 46.4 Q120.5 42.2 127 46.8" stroke="#1c110a" stroke-width="1.9" fill="none" stroke-linecap="round"/>
+ <path d="M110 48 L108 58 Q110 60.2 112.2 58.8" stroke="${shade(skin,-30)}" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+ <path d="M102 66.5 Q110 70.5 118 66.5 Q114 71.5 110 71.5 Q106 71.5 102 66.5Z" fill="${lip}"/>`;
+}
+function manHair(hair,u){
+ const hi=shade(hair,36);
+ return `
+ <path d="M85.5 52 C83 28 93 11 110 11 C127 11 137 28 134.5 52 L130.5 50 C131.5 36 127 25 118 21 C124 29 126.5 38 126 47 C122 32 115 24 104 24.5 C94 25 88.5 36 89.5 50Z" fill="url(#mhr${u})"/>
+ <path d="M95 20 C103 14.5 115 14 124 20" stroke="${hi}" stroke-width="2.2" fill="none" opacity=".4" stroke-linecap="round"/>
+ <path d="M93 28 C101 21.5 113 20 122 25" stroke="${hi}" stroke-width="1.7" fill="none" opacity=".3" stroke-linecap="round"/>`;
+}
 function man(skin,hair,blazer,trousers){
- return `<svg viewBox="0 0 200 320" role="img" aria-label="Man character">
- <path d="M74 34 Q100 12 126 34 L126 46 Q100 32 74 46Z" fill="${hair}"/>
- <circle cx="100" cy="48" r="24" fill="${skin}"/>
- <circle cx="91" cy="46" r="2.4" fill="#241a12"/><circle cx="109" cy="46" r="2.4" fill="#241a12"/>
- <path d="M92 58 Q100 63 108 58" stroke="#7a4636" stroke-width="2.4" fill="none" stroke-linecap="round"/>
- <path d="M72 88 L50 176" stroke="${blazer}" stroke-width="16" stroke-linecap="round"/>
- <path d="M128 88 L150 176" stroke="${blazer}" stroke-width="16" stroke-linecap="round"/>
- <circle cx="49" cy="182" r="7" fill="${skin}"/><circle cx="151" cy="182" r="7" fill="${skin}"/>
- <path d="M68 82 Q100 70 132 82 L130 168 L70 168Z" fill="${blazer}"/>
- <path d="M88 78 L100 120 L112 78 L106 168 L94 168Z" fill="#f5efe0"/>
- <path d="M72 168 L68 296 L92 296 L99 196 L106 296 L130 296 L128 168Z" fill="${trousers}"/>
- <path d="M62 296 L94 296 L94 307 L58 307Z" fill="#241a12"/><path d="M104 296 L136 296 L142 307 L104 307Z" fill="#241a12"/>
+ const u=++__uid;
+ const shirt='#f6f0e2';
+ return `<svg viewBox="0 0 220 420" role="img" aria-label="Man character">
+ <defs>${skinGrad('msk'+u,skin)}${grad('mhr'+u,shade(hair,-8),shade(hair,28),shade(hair,-28))}${clothGrad('blz'+u,blazer)}${clothGrad('trs'+u,trousers)}</defs>
+ <ellipse cx="110" cy="406" rx="60" ry="8" fill="#000" opacity=".35"/>
+ <!-- trousers -->
+ <path d="M82 196 L138 196 C142 252 143 316 141 372 L140 384 L114 384 C113 330 111 278 110 240 C109 278 107 330 106 384 L80 384 L79 372 C77 316 78 252 82 196Z" fill="url(#trs${u})"/>
+ <path d="M94 210 C93 268 93 326 94 376 M126 210 C127 268 127 326 126 376" stroke="${shade(trousers,32)}" stroke-width="2" fill="none" opacity=".5"/>
+ ${folds(['M86 214 C85 272 85 328 86 368','M134 214 C135 272 135 328 134 368'],shade(trousers,-32),.35)}
+ <!-- shoes -->
+ <path d="M78 382 L108 382 L110 394 Q110 400 102 400 L72 400 Q70 390 78 382Z" fill="#2a1a10"/>
+ <path d="M112 382 L142 382 Q150 390 148 400 L118 400 Q110 400 110 394Z" fill="#2a1a10"/>
+ <path d="M76 390 Q90 386 104 390 M116 390 Q130 386 144 390" stroke="#8a6844" stroke-width="1.8" fill="none"/>
+ <!-- arms / sleeves -->
+ <path d="M72 100 C56 114 47 142 45 174 C44 198 47 220 53 236 L67 231 C63 210 63 188 66 166 C69 142 76 122 84 110Z" fill="url(#blz${u})"/>
+ <path d="M148 100 C164 114 173 142 175 174 C176 198 173 220 167 236 L153 231 C157 210 157 188 154 166 C151 142 144 122 136 110Z" fill="url(#blz${u})"/>
+ <path d="M52 234 L68 229 L69 240 L54 245Z" fill="${shirt}"/>
+ <path d="M152 229 L168 234 L166 245 L151 240Z" fill="${shirt}"/>
+ <path d="M54 243 C51 254 53 264 59 268 C65 266 68 258 67 248Z" fill="url(#msk${u})"/>
+ <path d="M153 248 C152 258 155 266 161 268 C167 264 169 254 166 243Z" fill="url(#msk${u})"/>
+ <!-- torso blazer -->
+ <path d="M70 96 Q110 84 150 96 C154 132 152 170 146 206 L74 206 C68 170 66 132 70 96Z" fill="url(#blz${u})"/>
+ <path d="M96 90 L110 138 L124 90 Q110 84 96 90Z" fill="${shirt}"/>
+ <path d="M96 90 L110 138 L102 150 L86 100Z" fill="${shade(blazer,-20)}"/>
+ <path d="M124 90 L110 138 L118 150 L134 100Z" fill="${shade(blazer,-20)}"/>
+ <path d="M102 150 L110 138 L118 150 L116 206 L104 206Z" fill="${shade(blazer,-10)}"/>
+ <circle cx="110" cy="168" r="2.6" fill="${shade(blazer,-42)}"/>
+ <circle cx="110" cy="186" r="2.6" fill="${shade(blazer,-42)}"/>
+ <path d="M126 128 L142 124 L141 134 L127 137Z" fill="${shade(blazer,-24)}"/>
+ <path d="M129 127 L138 125 L134 118Z" fill="#f6f0e2"/>
+ ${folds(['M80 120 C78 148 79 178 82 200','M140 120 C142 148 141 178 138 200'],shade(blazer,-34),.4)}
+ ${folds(['M88 116 C87 144 88 174 90 198','M132 116 C133 144 132 174 130 198'],shade(blazer,28),.3)}
+ ${manFace(skin,hair,u)}
+ ${manHair(hair,u)}
  </svg>`;
 }
 const CAST={
@@ -172,6 +359,7 @@ function stage(){
        +figure(kind,r2,l,true,`${capRace(r2)} ${kind} · ${esc(l.b)} top, ${esc(l.a)} below`);
   }
  }
+ $('stage').className='stage'+(mode==='couples'?' couples':'');
  $('stage').innerHTML=html;
  $('stageNote').textContent=l.t+' — '+l.h;
 }
@@ -182,10 +370,10 @@ function tryLook(i){
  document.querySelector('.check').scrollIntoView({behavior:'smooth'});
 }
 $('lookSel').innerHTML=LOOKS.map((l,i)=>`<option value="${i}">${esc(l.t)}</option>`).join('');
-$('lookSel').addEventListener('change',stage);
+$('lookSel').addEventListener('change',()=>{const l=LOOKS[+$('lookSel').value];$('modeSel').value=l.cat;castOptions();stage()});
 $('modeSel').addEventListener('change',()=>{castOptions();stage()});
 $('castSel').addEventListener('change',stage);
-castOptions();stage();render();
+$('modeSel').value=LOOKS[0].cat;castOptions();stage();render();
 </script>
 </body>
 </html>
