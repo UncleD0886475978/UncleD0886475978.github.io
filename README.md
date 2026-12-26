@@ -1,6 +1,6 @@
 <div align="center">
 
-# ☁️ Simeon Korkpor
+# ☁️ Simeon Derick Korkpor
 
 ### Cloud Infrastructure Professional — keeping compute reliable at scale
 
