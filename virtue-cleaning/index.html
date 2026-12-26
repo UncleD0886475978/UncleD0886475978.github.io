@@ -194,7 +194,7 @@ footer .tagline{color:var(--lime);letter-spacing:.14em;text-transform:uppercase;
         <span>Hanover</span>
         <span>Laurel</span>
         <span>Bowie</span>
-        <span>Annapolis Junction</span>
+        <span>Annapolis Junction, Columbia, Baltimore</span>
       </div>
     </div>
   </section>
@@ -275,7 +275,7 @@ footer .tagline{color:var(--lime);letter-spacing:.14em;text-transform:uppercase;
 
         <div class="frow">
           <div>
-            <label for="notes">Notes</label>
+            <label for="area">Service Area</label><select id="area" name="area" required><option value="">Select your area</option><option>Odenton, MD</option><option>Severn</option><option>Gambrills</option><option>Crofton</option><option>Hanover</option><option>Laurel</option><option>Bowie</option><option>Annapolis Junction</option><option>Columbia</option><option>Baltimore</option><option>Other (write in notes)</option></select><label for="notes">Notes</label>
             <textarea id="notes" name="notes" placeholder="Pets, access instructions, areas needing extra attention, anything else we should know"></textarea>
           </div>
         </div>
@@ -336,7 +336,7 @@ footer .tagline{color:var(--lime);letter-spacing:.14em;text-transform:uppercase;
       'Phone: ' + val('phone')
     ];
     if (val('email'))   lines.push('Email: ' + val('email'));
-    lines.push('Address / City: ' + val('address'));
+    lines.push('Address / Area: " + (document.getElementById('area')?.value||'') + "\nCity: ' + val('address'));
     lines.push('Service: ' + val('service'));
     if (val('size'))    lines.push('Bedrooms / Bathrooms: ' + val('size'));
     if (val('date'))    lines.push('Preferred Date: ' + val('date'));
