@@ -49,8 +49,9 @@ h2 .green{color:var(--emerald)}
 .values .card{text-align:center}
 .values .mark{width:52px;height:52px;margin:0 auto 14px;border-radius:50%;border:2px solid var(--emerald);display:flex;align-items:center;justify-content:center;color:var(--lime);font-weight:900;font-size:1.25rem}
 .areas{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:760px;margin:0 auto}
-.areas span{border:1px solid var(--emerald-dark);color:var(--text);padding:9px 18px;border-radius:999px;font-weight:600;background:rgba(46,204,79,.08)}
-.areas span.home{background:var(--emerald);color:#04150a;border-color:var(--emerald)}
+.areas span,.areas button{border:1px solid var(--emerald-dark);color:var(--text);padding:11px 18px;border-radius:999px;font-weight:600;background:rgba(46,204,79,.08);font-size:1rem;font-family:inherit;cursor:pointer;min-height:44px}
+.areas button:active,.areas button.selected{background:var(--emerald);color:#04150a;border-color:var(--emerald)}
+.areas span.home,.areas button.home{background:var(--emerald);color:#04150a;border-color:var(--emerald)}
 form{max-width:720px;margin:0 auto;background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:30px 24px}
 .frow{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:16px}
 label{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px}
@@ -186,15 +187,18 @@ footer .tagline{color:var(--lime);letter-spacing:.14em;text-transform:uppercase;
     <div class="wrap">
       <h2>Service <span class="green">Area</span></h2>
       <p class="sub">Based in Odenton, Maryland, and serving nearby communities. Do not see your town? Ask us in the booking form.</p>
-      <div class="areas">
-        <span class="home">Odenton, MD</span>
-        <span>Severn</span>
-        <span>Gambrills</span>
-        <span>Crofton</span>
-        <span>Hanover</span>
-        <span>Laurel</span>
-        <span>Bowie</span>
-        <span>Annapolis Junction, Columbia, Baltimore</span>
+      <p class="sub" style="margin-bottom:18px">Tap your town and it fills in the booking form below.</p>
+      <div class="areas" id="areaPills">
+        <button type="button" class="home" data-area="Odenton, MD">Odenton, MD</button>
+        <button type="button" data-area="Severn">Severn</button>
+        <button type="button" data-area="Gambrills">Gambrills</button>
+        <button type="button" data-area="Crofton">Crofton</button>
+        <button type="button" data-area="Hanover">Hanover</button>
+        <button type="button" data-area="Laurel">Laurel</button>
+        <button type="button" data-area="Bowie">Bowie</button>
+        <button type="button" data-area="Annapolis Junction">Annapolis Junction</button>
+        <button type="button" data-area="Columbia">Columbia</button>
+        <button type="button" data-area="Baltimore">Baltimore</button>
       </div>
     </div>
   </section>
@@ -367,6 +371,20 @@ footer .tagline{color:var(--lime);letter-spacing:.14em;text-transform:uppercase;
     box.style.display = 'block';
     box.scrollIntoView({behavior:'smooth', block:'nearest'});
   }
+
+
+  // Service-area pills: tap a town -> fills the booking dropdown
+  var areaSelect = document.getElementById('area');
+  var pills = document.querySelectorAll('#areaPills button');
+  function markPill(val){ pills.forEach(function(b){ b.classList.toggle('selected', b.getAttribute('data-area')===val); }); }
+  pills.forEach(function(b){
+    b.addEventListener('click', function(){
+      areaSelect.value = b.getAttribute('data-area');
+      markPill(areaSelect.value);
+      document.getElementById('book').scrollIntoView({behavior:'smooth'});
+    });
+  });
+  areaSelect.addEventListener('change', function(){ markPill(areaSelect.value); });
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
