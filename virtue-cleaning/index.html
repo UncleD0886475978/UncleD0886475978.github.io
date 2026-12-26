@@ -336,7 +336,7 @@ footer .tagline{color:var(--lime);letter-spacing:.14em;text-transform:uppercase;
       'Phone: ' + val('phone')
     ];
     if (val('email'))   lines.push('Email: ' + val('email'));
-    lines.push('Address / Area: " + (document.getElementById('area')?.value||'') + "\nCity: ' + val('address'));
+    lines.push('Service Area: ' + val('area')); lines.push('Address / City: ' + val('address'));
     lines.push('Service: ' + val('service'));
     if (val('size'))    lines.push('Bedrooms / Bathrooms: ' + val('size'));
     if (val('date'))    lines.push('Preferred Date: ' + val('date'));
