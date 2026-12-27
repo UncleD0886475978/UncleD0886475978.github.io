@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photography Lessons — Canon, Nikon, Sony settings and sessions</title>
+<meta name="description" content="Free plain-language photography lessons: exposure triangle simulator, 14 sessions with voice tutorials, Canon Nikon Sony settings, scene cheat sheet.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1c1a26;background:#f5f5fa;line-height:1.55}
+header{background:#14122b;color:#f0eefc;padding:28px 18px}header h1{margin:0 0 6px;font-size:28px}header p{margin:0;opacity:.85;max-width:720px}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid #e0ddf0;display:flex;gap:4px;overflow-x:auto;padding:8px}
+nav a{color:#1c1a26;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:999px;white-space:nowrap}nav a:hover{background:#efedf8}
+main{max-width:860px;margin:0 auto;padding:18px 14px 60px}section{margin:34px 0}h2{font-size:23px;margin:0 0 8px}h3{margin:4px 0}
+.session,.card{background:#fff;border:1px solid #e0ddf0;border-radius:14px;padding:16px;margin:14px 0}
+.snum{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6b5ce7}
+.shead p{margin:2px 0 8px;color:#555}
+.play{background:#6b5ce7;color:#fff;border:0;border-radius:999px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer;min-height:48px}
+.play:active{transform:scale(.98)}
+.brands{display:grid;gap:8px;margin:12px 0}.brand{background:#f5f5fa;border-radius:10px;padding:10px 12px}.brand strong{display:block}
+.drill{background:#fff8e6;border:1px solid #f0dfae;border-radius:10px;padding:10px 12px}
+.done{display:flex;gap:10px;align-items:flex-start;padding:10px 0;cursor:pointer}.done input{width:22px;height:22px;flex:none}
+.grid{display:grid;gap:12px}@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}.brands{grid-template-columns:1fr 1fr 1fr}}
+.set{font-weight:800;font-size:17px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
+th,td{padding:10px;border-bottom:1px solid #eee;text-align:left;font-size:14px}th{background:#14122b;color:#fff}
+.tablewrap{overflow-x:auto;border:1px solid #e0ddf0;border-radius:12px}
+.sim{background:#14122b;color:#f0eefc;border-radius:16px;padding:16px}
+.stage{position:relative;height:230px;border-radius:12px;overflow:hidden;background:linear-gradient(#9fd0ff,#e8f4ff 55%,#7fae6a 56%)}
+.bg{position:absolute;inset:0;transition:filter .25s}
+.mtn{position:absolute;bottom:44%;width:0;height:0;border-left:90px solid transparent;border-right:90px solid transparent;border-bottom:110px solid #5b7a99}
+.mtn2{left:38%;border-bottom-color:#46617c;transform:scale(1.25)}
+.sun{position:absolute;top:18px;right:26px;width:44px;height:44px;border-radius:50%;background:#ffd94d}
+.person{position:absolute;bottom:12%;left:12%;width:34px;height:96px}
+.person .head{width:30px;height:30px;border-radius:50%;background:#2b2b3a;margin:0 auto}
+.person .body{width:34px;height:64px;border-radius:14px 14px 6px 6px;background:#2b2b3a;margin-top:2px}
+.runner{position:absolute;bottom:14%;right:14%;font-weight:800;color:#20304a;font-size:15px;background:rgba(255,255,255,.75);padding:4px 10px;border-radius:999px;transition:filter .25s,transform .25s}
+.grain{position:absolute;inset:0;opacity:0;background-image:repeating-conic-gradient(#000 0 .0001%,#fff .0002% .0003%);background-size:3px 3px;mix-blend-mode:overlay;pointer-events:none}
+.bright{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+.ctrl{margin:14px 0}.ctrl label{display:flex;justify-content:space-between;font-weight:700}
+.ctrl input{width:100%;height:36px}.stops{display:flex;justify-content:space-between;font-size:11px;opacity:.75}
+.meter{height:12px;background:#2b2850;border-radius:999px;position:relative;margin:10px 0}
+.meter i{position:absolute;top:-3px;width:6px;height:18px;background:#ffd94d;border-radius:3px;left:50%}
+.readout{font-weight:800;font-size:18px}.hint{opacity:.85}
+.demos{display:grid;gap:12px}@media(min-width:640px){.demos{grid-template-columns:1fr 1fr 1fr}}
+.demo{background:#fff;border:1px solid #e0ddf0;border-radius:14px;padding:14px;text-align:center}
+.aperture{width:110px;height:110px;border-radius:50%;background:#14122b;margin:10px auto;display:flex;align-items:center;justify-content:center}
+.aperture i{display:block;border-radius:50%;background:#ffd94d;animation:ap 3.2s ease-in-out infinite alternate}
+@keyframes ap{from{width:14px;height:14px}to{width:92px;height:92px}}
+.motion{height:110px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.motion span{font-weight:800;background:#6b5ce7;color:#fff;padding:8px 14px;border-radius:999px;animation:run 1.1s linear infinite alternate}
+@keyframes run{from{transform:translateX(-46px)}to{transform:translateX(46px)}}
+.motion.blur span{filter:blur(4px);animation-duration:.45s}
+.noise{height:110px;border-radius:10px;background:linear-gradient(#8fb7dd,#46617c);position:relative;overflow:hidden;margin:10px 0}
+.noise i{position:absolute;inset:0;background-image:repeating-conic-gradient(#000 0 .0001%,#fff .0002% .0003%);background-size:3px 3px;mix-blend-mode:overlay;animation:gr 1s steps(4) infinite}
+@keyframes gr{0%{opacity:.05}50%{opacity:.85}100%{opacity:.05}}
+.small{font-size:14px;color:#555}footer{padding:24px 18px;color:#555;text-align:center}
+.progress{font-weight:800}
+</style></head><body>
+<header><h1>Photography Lessons</h1>
+<p>Free, plain-language lessons for Canon, Nikon, and Sony cameras. Learn the settings, listen to each session, do the drill. Built by Derick / SIM.</p>
+<p style="margin-top:12px"><button class="play" data-audio="intro">Play intro voice lesson</button></p></header>
+<nav><a href="#simulator">Simulator</a><a href="#demos">Short clips</a><a href="#sessions">Sessions</a><a href="#brands">Brands</a><a href="#scenes">Scenes</a><a href="#practice">Practice</a></nav>
+<main>
+<section id="simulator"><h2>Exposure simulator</h2>
+<p>Move the three settings. Watch background blur, motion blur, grain, and brightness change — the same chart every photographer learns first.</p>
+<div class="sim">
+<div class="stage"><div class="bg" id="bg"><div class="sun"></div><div class="mtn"></div><div class="mtn mtn2"></div></div>
+<div class="person"><div class="head"></div><div class="body"></div></div>
+<div class="runner" id="runner">RUNNER</div><div class="grain" id="grain"></div><div class="bright" id="bright"></div></div>
+<p class="readout" id="readout"></p>
+<div class="meter"><i id="needle"></i></div><p class="hint" id="hint"></p>
+<div class="ctrl"><label>Aperture <span id="apVal"></span></label><input type="range" id="ap" min="0" max="9" step="1" value="5">
+<div class="stops"><span>f/32 sharp</span><span>f/8</span><span>f/2.8</span><span>f/1.4 blur</span></div></div>
+<div class="ctrl"><label>Shutter speed <span id="shVal"></span></label><input type="range" id="sh" min="0" max="9" step="1" value="4">
+<div class="stops"><span>1/1000 frozen</span><span>1/125</span><span>1/30</span><span>1/2 blurred</span></div></div>
+<div class="ctrl"><label>ISO <span id="isoVal"></span></label><input type="range" id="iso" min="0" max="9" step="1" value="1">
+<div class="stops"><span>ISO 50 clean</span><span>ISO 400</span><span>ISO 3200</span><span>ISO 25600 grainy</span></div></div>
+</div></section>
+
+<section id="demos"><h2>Short clips: see it move</h2>
+<div class="demos">
+<div class="demo"><h3>Aperture</h3><div class="aperture"><i></i></div><p class="small">Small opening (f/16): everything sharp. Wide opening (f/1.8): background blur.</p></div>
+<div class="demo"><h3>Shutter speed</h3><div class="motion" id="motionDemo"><span>RUNNER</span></div>
+<p class="small" id="motionLabel">Fast shutter 1/1000: frozen sharp.</p>
+<button class="play" id="motionBtn">Show slow shutter</button></div>
+<div class="demo"><h3>ISO grain</h3><div class="noise"><i></i></div><p class="small">Low ISO: clean. High ISO: brighter in the dark, but grain grows.</p></div>
+</div></section>
+
+<section id="sessions"><h2>14 sessions</h2>
+<p class="progress" id="progress"></p>
+<p>Read, listen, do the drill, check it off. Progress saves on this device.</p>
+
+<article class="session" id="s01">
+ <div class="shead"><span class="snum">Session 1</span><h3>The Exposure Triangle</h3><p>The three settings behind every photo.</p></div>
+ <button class="play" data-audio="s01">Play voice lesson</button>
+ <ul><li>Aperture: the opening in the lens. Low f-number = wide opening, more light, blurred background. High f-number = small opening, less light, more of the scene sharp.</li><li>Shutter speed: how long the camera records. 1/1000 freezes a runner. 1/30 lets movement blur.</li><li>ISO: how sensitive the camera is. ISO 100 is clean but needs bright light. ISO 3200 works in the dark but adds grain.</li><li>The three work as a team. Change one and you must balance the others to keep the same brightness.</li></ul>
+ <div class="brands"><div class='brand'><strong>Canon</strong><span>Mode dial: M for manual, Av for aperture priority, Tv for shutter priority. Rear dial changes aperture in Av/M.</span></div><div class='brand'><strong>Nikon</strong><span>Mode dial: M, A for aperture priority, S for shutter priority. Rear dial changes shutter, front dial changes aperture.</span></div><div class='brand'><strong>Sony</strong><span>Mode dial: M, A, S. Rear dial changes shutter, front dial changes aperture (varies by model).</span></div></div>
+ <p class="drill"><strong>Drill:</strong> Manual mode. Take one photo, then change only the aperture two stops. Watch the photo get brighter or darker. Then fix it with shutter speed.</p>
+ <label class="done"><input type="checkbox" data-check="s01"> I finished this session and the drill</label>
+</article>
+<article class="session" id="s02">
+ <div class="shead"><span class="snum">Session 2</span><h3>Aperture and Background Blur</h3><p>Control what is sharp and what melts away.</p></div>
+ <button class="play" data-audio="s02">Play voice lesson</button>
+ <ul><li>Depth of field = how much of the photo is sharp front to back.</li><li>f/1.8–f/2.8: shallow depth. Subject sharp, background soft blur. The portrait look.</li><li>f/8–f/11: deep depth. Everything sharp. Landscapes and group photos.</li><li>Numbers feel backwards: small number, big opening, more blur. Big number, small opening, more sharpness.</li><li>More blur also comes from moving closer to your subject and moving your subject away from the background.</li></ul>
+ <div class="brands"><div class='brand'><strong>Canon</strong><span>Av mode. Turn the main dial to set f-number.</span></div><div class='brand'><strong>Nikon</strong><span>A mode. Turn the front dial to set f-number.</span></div><div class='brand'><strong>Sony</strong><span>A mode. Turn the front/rear dial to set f-number; many Sony lenses have an aperture ring.</span></div></div>
+ <p class="drill"><strong>Drill:</strong> Photograph one person at your lowest f-number, then at f/8, same spot. Compare the background.</p>
+ <label class="done"><input type="checkbox" data-check="s02"> I finished this session and the drill</label>
+</article>
+<article class="session" id="s03">
+ <div class="shead"><span class="snum">Session 3</span><h3>Shutter Speed and Motion</h3><p>Freeze action or blur it on purpose.</p></div>
+ <button class="play" data-audio="s03">Play voice lesson</button>
+ <ul><li>Sports, kids, pets: 1/500 or faster. Walking person: 1/250. Still portrait: 1/125 is safe.</li><li>Slower than 1/60, your own hand shake blurs the photo unless stabilization is on.</li><li>Slow speeds can be creative: 1/30 or slower blurs water, car lights, and crowds on purpose.</li><li>Rule of thumb: shutter speed at least 1 / focal length (50mm lens = 1/50 or faster) to avoid hand-shake blur.</li></ul>
+ <div class="brands"><div class='brand'><strong>Canon</strong><span>Tv mode. Stabilization on Canon lenses is called IS.</span></div><div class='brand'><strong>Nikon</strong><span>S mode. Stabilization is called VR.</span></div><div class='brand'><strong>Sony</strong><span>S mode. Stabilization is called SteadyShot (in-body on most models).</span></div></div>
+ <p class="drill"><strong>Drill:</strong> Photograph someone waving at 1/1000, then at 1/30. One frozen, one showing motion.</p>
+ <label class="done"><input type="checkbox" data-check="s03"> I finished this session and the drill</label>
+</article>
+<article class="session" id="s04">
+ <div class="shead"><span class="snum">Session 4</span><h3>ISO and Low Light</h3><p>See in the dark, and know the cost.</p></div>
+ <button class="play" data-audio="s04">Play voice lesson</button>
+ <ul><li>Bright sun: ISO 100, cleanest photo. Indoors: ISO 800–1600. Night: ISO 3200–6400.</li><li>Higher ISO adds grain (noise) and eats detail.</li><li>Order to think in: set aperture for the look, shutter fast enough to avoid blur, then raise ISO only as much as needed.</li><li>A grainy sharp photo beats a clean blurry one. Most modern cameras handle ISO 3200 well.</li><li>Auto ISO with a maximum limit (for example 6400) is a smart everyday setting.</li></ul>
+ <div class="brands"><div class='brand'><strong>Canon</strong><span>ISO button or Q menu. Auto ISO range set in the shooting menu.</span></div><div class='brand'><strong>Nikon</strong><span>ISO button (hold + dial) or i menu. Auto ISO sensitivity settings in Photo Shooting menu.</span></div><div class='brand'><strong>Sony</strong><span>ISO button/dial or Fn menu. ISO AUTO minimum shutter speed is a useful Sony setting.</span></div></div>
+ <p class="drill"><strong>Drill:</strong> Same indoor photo at ISO 100, 800, and 3200. Zoom in and watch the grain grow.</p>
+ <label class="done"><input type="checkbox" data-check="s04"> I finished this session and the drill</label>
+</article>
+<article class="session" id="s05">
+ <div class="shead"><span class="snum">Session 5</span><h3>Focus Modes</h3><p>Sharp eyes, every time.</p></div>
+ <button class="play" data-audio="s05">Play voice lesson</button>
+ <ul><li>Still subject: single focus. Half-press, camera locks, shoot.</li><li>Moving subject: continuous focus. Camera keeps adjusting while you hold the button.</li><li>Eye AF finds and holds the eye for portraits. Turn it on for people.</li><li>Move your focus point to the subject instead of always focusing in the center and recomposing.</li></ul>
+ <div class="brands"><div class='brand'><strong>Canon</strong><span>One Shot = still. AI Servo = moving. Eye Detection AF on newer models.</span></div><div class='brand'><strong>Nikon</strong><span>AF-S = still. AF-C = moving. Eye-Detection AF on Z models.</span></div><div class='brand'><strong>Sony</strong><span>AF-S = still. AF-C = moving. Real-time Eye AF is a Sony strength.</span></div></div>
+ <p class="drill"><strong>Drill:</strong> Person walking toward you: shoot in single focus, then continuous + Eye AF. Count the sharp ones.</p>
+ <label class="done"><input type="checkbox" data-check="s05"> I finished this session and the drill</label>
+</article>
+<article class="session" id="s06">
+ <div class="shead"><span class="snum">Session 6</span><h3>Lenses</h3><p>Focal length, prime vs zoom, crop vs full frame.</p></div>
+ <button class="play" data-audio="s06">Play voice lesson</button>
+ <ul><li>24mm wide (rooms, landscapes). 50mm natural. 85mm classic portrait. 200mm brings distant subjects close.</li><li>Prime lens: one focal length, usually wide aperture, great blur. Zoom lens: a range, more flexible.</li><li>Crop sensor (APS-C) makes lenses look more zoomed in: 50mm behaves like about 75–80mm.</li><li>A fast lens (low f-number) helps in low light more than a new camera body does.</li></ul>
+ <div class="brands"><div class='brand'><strong>Canon</strong><span>RF mount (new) / EF mount (older). RF-S lenses are for crop bodies.</span></div><div class='brand'><strong>Nikon</strong><span>Z mount (new) / F mount (older). DX = crop, FX = full frame.</span></div><div class='brand'><strong>Sony</strong><span>E mount. FE = full frame, E = crop. Many third-party lenses available.</span></div></div>
+ <p class="drill"><strong>Drill:</strong> Same scene at your widest and longest zoom. Notice what enters and leaves the frame.</p>
+ <label class="done"><input type="checkbox" data-check="s06"> I finished this session and the drill</label>
+</article>
+<article class="session" id="s07">
+ <div class="shead"><span class="snum">Session 7</span><h3>Light</h3><p>The setting that matters most is not on the camera.</p></div>
+ <button class="play" data-audio="s07">Play voice lesson</button>
+ <ul><li>Golden hour (early morning, late afternoon): soft, warm, flattering.</li><li>Midday sun is harsh: dark shadows under eyes. Move into open shade and face the subject toward the light.</li><li>Indoors, a big window beats ceiling lights. Subject beside the window, lights off if colors look strange.</li><li>Watch bright backgrounds: they fool the camera into making your subject too dark.</li></ul>
+ <div class="brands"><div class='brand'><strong>Canon</strong><span>Evaluative metering + exposure compensation (+/- button) for backlit scenes.</span></div><div class='brand'><strong>Nikon</strong><span>Matrix metering + exposure compensation button.</span></div><div class='brand'><strong>Sony</strong><span>Multi metering + exposure compensation dial/button. Zebra stripes warn of blown highlights.</span></div></div>
+ <p class="drill"><strong>Drill:</strong> Same person at midday in sun, then shade, then beside a window. Compare.</p>
+ <label class="done"><input type="checkbox" data-check="s07"> I finished this session and the drill</label>
+</article>
+<article class="session" id="s08">
+ <div class="shead"><span class="snum">Session 8</span><h3>Composition</h3><p>Arrange the photo so the eye knows where to go.</p></div>
+ <button class="play" data-audio="s08">Play voice lesson</button>
+ <ul><li>Rule of thirds: place the subject on a crossing point, not dead center.</li><li>Leading lines (roads, fences, walls) guide the eye to the subject.</li><li>Framing: shoot through a doorway, window, or branches for depth.</li><li>Check the edges: no trash cans, no poles growing out of heads. Move closer instead of zooming from far.</li><li>Leave space in the direction the subject looks or moves.</li></ul>
+ <div class="brands"><div class='brand'><strong>Canon</strong><span>Grid display in Live View settings.</span></div><div class='brand'><strong>Nikon</strong><span>Grid display in Custom Settings / i menu.</span></div><div class='brand'><strong>Sony</strong><span>Grid Line setting in the menu (Rule of 3rds grid).</span></div></div>
+ <p class="drill"><strong>Drill:</strong> One scene three ways: centered, on a third, with a leading line. Pick a favorite and say why.</p>
+ <label class="done"><input type="checkbox" data-check="s08"> I finished this session and the drill</label>
+</article>
+<article class="session" id="s09">
+ <div class="shead"><span class="snum">Session 9</span><h3>Posing People, Families, and Kids</h3><p>Relax people and the photos follow.</p></div>
+ <button class="play" data-audio="s09">Play voice lesson</button>
+ <ul><li>Talk to them. Simple directions, one at a time. Angle the body slightly, never square to camera.</li><li>Give hands a job: hold something, pocket, hold each other. Touching reads as love.</li><li>Kids: get down to their level, let them play, 1/500 or faster, continuous focus, shoot many.</li><li>The best expression often comes right after the posed shot, when people laugh.</li></ul>
+ <div class="brands"><div class='brand'><strong>Canon</strong><span>AI Servo + Eye Detection + high-speed continuous drive.</span></div><div class='brand'><strong>Nikon</strong><span>AF-C + Eye-Detection + continuous high drive.</span></div><div class='brand'><strong>Sony</strong><span>AF-C + Eye AF + Hi+ drive; silent shutter helps with kids.</span></div></div>
+ <p class="drill"><strong>Drill:</strong> Direct a friend or family member kindly, shoot 20 frames, keep the best 3.</p>
+ <label class="done"><input type="checkbox" data-check="s09"> I finished this session and the drill</label>
+</article>
+<article class="session" id="s10">
+ <div class="shead"><span class="snum">Session 10</span><h3>Flash</h3><p>Bounce it, fill with it, control it.</p></div>
+ <button class="play" data-audio="s10">Play voice lesson</button>
+ <ul><li>Direct pop-up flash looks harsh. Bounce flash off a white ceiling or wall for soft light.</li><li>Indoor event start point: manual, f/4, 1/125, ISO 800, flash on TTL (camera sets flash power).</li><li>Bright sun: fill flash lifts dark shadows on faces at midday.</li><li>Shutter speed controls background brightness. Flash power controls subject brightness.</li></ul>
+ <div class="brands"><div class='brand'><strong>Canon</strong><span>E-TTL II flash metering. Speedlite flashes tilt and swivel for bounce.</span></div><div class='brand'><strong>Nikon</strong><span>i-TTL flash metering. SB-series flashes tilt and swivel.</span></div><div class='brand'><strong>Sony</strong><span>TTL flash metering. HVL flashes; many Sony bodies have no pop-up flash.</span></div></div>
+ <p class="drill"><strong>Drill:</strong> Indoor portrait with direct flash, then bounced off the ceiling. Compare shadows.</p>
+ <label class="done"><input type="checkbox" data-check="s10"> I finished this session and the drill</label>
+</article>
+<article class="session" id="s11">
+ <div class="shead"><span class="snum">Session 11</span><h3>Shooting Events</h3><p>Prepare, then chase moments.</p></div>
+ <button class="play" data-audio="s11">Play voice lesson</button>
+ <ul><li>Before: charged batteries, cards formatted in camera, backup card packed.</li><li>Settings: continuous focus + Eye AF, 1/250 or faster, Auto ISO capped at 6400.</li><li>Shoot the story: place, details, arrivals, main moments, reactions, groups.</li><li>Groups: f/5.6–f/8 so everyone is sharp. Take 3–4 frames; someone always blinks.</li><li>Check your first frames zoomed in. Sharp and bright? Then trust it and watch for moments.</li></ul>
+ <div class="brands"><div class='brand'><strong>Canon</strong><span>Dual card slots on higher models: record backup to both cards.</span></div><div class='brand'><strong>Nikon</strong><span>Dual slots on higher Z models; overflow or backup mode.</span></div><div class='brand'><strong>Sony</strong><span>Dual slots on higher models; relay or simultaneous recording.</span></div></div>
+ <p class="drill"><strong>Drill:</strong> Cover a small gathering like a real event. Deliver your best 10 photos.</p>
+ <label class="done"><input type="checkbox" data-check="s11"> I finished this session and the drill</label>
+</article>
+<article class="session" id="s12">
+ <div class="shead"><span class="snum">Session 12</span><h3>Video Basics</h3><p>Same triangle, one extra rule.</p></div>
+ <button class="play" data-audio="s12">Play voice lesson</button>
+ <ul><li>Shutter about double the frame rate: 30fps = 1/60, 60fps = 1/120. Natural motion blur, like movies.</li><li>Continuous focus + Eye AF for people. Move slowly; steady beats fancy.</li><li>Sound matters as much as picture. Get close to the speaker, avoid wind.</li><li>Shoot short clips, 10–20 seconds. Your future editing self will thank you.</li></ul>
+ <div class="brands"><div class='brand'><strong>Canon</strong><span>Movie mode on dial; Dual Pixel AF tracks faces well.</span></div><div class='brand'><strong>Nikon</strong><span>Movie mode; AF-F full-time focus for video.</span></div><div class='brand'><strong>Sony</strong><span>Movie mode; Real-time Eye AF and product showcase focus on newer models.</span></div></div>
+ <p class="drill"><strong>Drill:</strong> One person talking, 20 seconds, steady and close, 1/60 shutter. Watch with headphones.</p>
+ <label class="done"><input type="checkbox" data-check="s12"> I finished this session and the drill</label>
+</article>
+<article class="session" id="s13">
+ <div class="shead"><span class="snum">Session 13</span><h3>Editing and Backup</h3><p>Polish the photo, protect the files.</p></div>
+ <button class="play" data-audio="s13">Play voice lesson</button>
+ <ul><li>Edit in order: straighten/crop, brightness, white balance, contrast, sharpen last. Small moves.</li><li>RAW gives far more room to fix brightness and color than JPEG. Bigger files. RAW+JPEG while learning.</li><li>White balance: make whites look white. Wrong white balance = orange or blue skin.</li><li>Backup same day: computer copy + second copy (drive or cloud). Format card only after both exist. One copy is no copy.</li></ul>
+ <div class="brands"><div class='brand'><strong>Canon</strong><span>RAW = CR3 files. Canon DPP software is free.</span></div><div class='brand'><strong>Nikon</strong><span>RAW = NEF files. Nikon NX Studio is free.</span></div><div class='brand'><strong>Sony</strong><span>RAW = ARW files. Sony Imaging Edge is free.</span></div></div>
+ <p class="drill"><strong>Drill:</strong> Edit 5 photos in the order above. Back them up in two places.</p>
+ <label class="done"><input type="checkbox" data-check="s13"> I finished this session and the drill</label>
+</article>
+<article class="session" id="s14">
+ <div class="shead"><span class="snum">Session 14</span><h3>Common Mistakes and Fixes</h3><p>Name the problem, the fix is easy.</p></div>
+ <button class="play" data-audio="s14">Play voice lesson</button>
+ <ul><li>Blurry: shutter too slow or focus missed. Faster shutter, continuous focus for movement.</li><li>Too dark: open aperture, slow shutter a little, or raise ISO. Too bright: exposure compensation minus 1.</li><li>Grainy: ISO was high because light was low. Add light or flash, or accept the grain.</li><li>Background too sharp: lower f-number, move subject away from background.</li><li>Group not all sharp: f/8. Faces orange/blue: fix white balance.</li></ul>
+ <div class="brands"><div class='brand'><strong>Canon</strong><span>Exposure compensation: hold +/- button and turn dial (or rear dial in Av).</span></div><div class='brand'><strong>Nikon</strong><span>+/- button + rear dial.</span></div><div class='brand'><strong>Sony</strong><span>Exposure compensation dial or +/- button + dial.</span></div></div>
+ <p class="drill"><strong>Drill:</strong> Find 3 of your own bad photos. Write the cause and the fix for each.</p>
+ <label class="done"><input type="checkbox" data-check="s14"> I finished this session and the drill</label>
+</article>
+</section>
+
+<section id="brands"><h2>Major settings by brand</h2>
+<p>Same ideas, different names. Find your camera's words:</p>
+<div class="tablewrap"><table><tr><th>Setting</th><th>Canon</th><th>Nikon</th><th>Sony</th></tr><tr><td>Mode dial</td><td>M / Av / Tv / P</td><td>M / A / S / P</td><td>M / A / S / P</td></tr><tr><td>Aperture priority</td><td>Av</td><td>A</td><td>A</td></tr><tr><td>Shutter priority</td><td>Tv</td><td>S</td><td>S</td></tr><tr><td>Single focus (still)</td><td>One Shot</td><td>AF-S</td><td>AF-S</td></tr><tr><td>Continuous focus (moving)</td><td>AI Servo</td><td>AF-C</td><td>AF-C</td></tr><tr><td>Eye focus</td><td>Eye Detection AF</td><td>Eye-Detection AF</td><td>Real-time Eye AF</td></tr><tr><td>Metering (default)</td><td>Evaluative</td><td>Matrix</td><td>Multi</td></tr><tr><td>Stabilization</td><td>IS (in lens) / IBIS</td><td>VR (in lens) / IBIS</td><td>SteadyShot (in body)</td></tr><tr><td>Flash metering</td><td>E-TTL II</td><td>i-TTL</td><td>TTL</td></tr><tr><td>RAW file</td><td>CR3</td><td>NEF</td><td>ARW</td></tr><tr><td>Lens mount (new)</td><td>RF</td><td>Z</td><td>E (FE full frame)</td></tr><tr><td>Crop sensor name</td><td>APS-C (RF-S lenses)</td><td>DX</td><td>APS-C (E lenses)</td></tr><tr><td>Quick menu</td><td>Q button</td><td>i button</td><td>Fn button</td></tr><tr><td>Drive modes</td><td>Single / Low / High continuous</td><td>Single / Continuous L / H</td><td>Single / Hi / Hi+</td></tr></table></div>
+<div class="card"><h3>Start-here setup (all brands)</h3>
+<ul><li>Mode: aperture priority (Canon Av, Nikon/Sony A)</li>
+<li>Focus: continuous + Eye AF for people; single for still subjects</li>
+<li>ISO: Auto with maximum 3200 (6400 for events)</li>
+<li>Metering: default (Evaluative / Matrix / Multi)</li>
+<li>White balance: Auto</li>
+<li>File: RAW+JPEG while learning, JPEG if storage is tight</li>
+<li>Stabilization: on</li></ul></div></section>
+
+<section id="scenes"><h2>Scene cheat sheet</h2><p>Starting points, not rules. Adjust for your light.</p>
+<div class="grid"><div class='card'><h4>Portrait</h4><p class='set'>f/1.8–f/2.8 &nbsp; 1/250 &nbsp; ISO 100–400</p><p>Eye AF, single or continuous. Subject away from background.</p></div><div class='card'><h4>Landscape</h4><p class='set'>f/8–f/11 &nbsp; 1/125 &nbsp; ISO 100</p><p>Single focus on a third into the scene. Tripod if light is low.</p></div><div class='card'><h4>Sports</h4><p class='set'>f/2.8–f/4 &nbsp; 1/1000 &nbsp; ISO Auto (max 6400)</p><p>Continuous focus, high-speed drive, burst in short runs.</p></div><div class='card'><h4>Kids and pets</h4><p class='set'>f/2.8–f/4 &nbsp; 1/500 &nbsp; ISO Auto (max 3200)</p><p>Eye AF, continuous, get to their level, shoot many.</p></div><div class='card'><h4>Night street</h4><p class='set'>f/1.8–f/2.8 &nbsp; 1/125 &nbsp; ISO 1600–6400</p><p>Steady hands, lean on a wall. Grain is part of the look.</p></div><div class='card'><h4>Indoor event</h4><p class='set'>f/2.8–f/4 &nbsp; 1/250 &nbsp; ISO Auto (max 6400)</p><p>Eye AF, bounce flash if you have it.</p></div><div class='card'><h4>Group photo</h4><p class='set'>f/5.6–f/8 &nbsp; 1/250 &nbsp; ISO 100–800</p><p>Focus on a middle person. Take 3–4 frames for blinks.</p></div><div class='card'><h4>Waterfall / light trails</h4><p class='set'>f/8–f/16 &nbsp; 1/2 – 2 sec &nbsp; ISO 100</p><p>Tripod. Slow shutter blurs motion on purpose.</p></div></div></section>
+
+<section id="practice"><h2>Practice</h2>
+<h3>Pre-shoot checklist</h3><div class="card"><label class='done'><input type='checkbox' data-check='chk-0'> Batteries charged (plus a spare)</label><label class='done'><input type='checkbox' data-check='chk-1'> Cards formatted in camera, backup card packed</label><label class='done'><input type='checkbox' data-check='chk-2'> Lens clean, cap off before the moment</label><label class='done'><input type='checkbox' data-check='chk-3'> Mode set: aperture priority or manual</label><label class='done'><input type='checkbox' data-check='chk-4'> Eye AF + continuous focus for people</label><label class='done'><input type='checkbox' data-check='chk-5'> Shutter fast enough for the subject</label><label class='done'><input type='checkbox' data-check='chk-6'> Auto ISO cap set (3200 or 6400)</label><label class='done'><input type='checkbox' data-check='chk-7'> White balance: Auto, check skin tones</label><label class='done'><input type='checkbox' data-check='chk-8'> Shoot a test frame and zoom in to check sharpness</label><label class='done'><input type='checkbox' data-check='chk-9'> Backup plan for tonight: two copies</label></div>
+<h3>30-day plan</h3><div class="grid"><div class='card'><h4>Days 1–3</h4><p>Exposure triangle drills (Sessions 1–4). Same scene, change one setting at a time.</p><label class='done'><input type='checkbox' data-check='plan-0'> Done</label></div><div class='card'><h4>Days 4–6</h4><p>Focus practice (Session 5). Moving subject, count sharp frames each day.</p><label class='done'><input type='checkbox' data-check='plan-1'> Done</label></div><div class='card'><h4>Days 7–9</h4><p>Light hunt (Session 7). Same person: sun, shade, window, golden hour.</p><label class='done'><input type='checkbox' data-check='plan-2'> Done</label></div><div class='card'><h4>Days 10–12</h4><p>Composition walks (Session 8). Thirds, lines, framing. 20 frames a day.</p><label class='done'><input type='checkbox' data-check='plan-3'> Done</label></div><div class='card'><h4>Days 13–15</h4><p>Portraits (Sessions 2 + 9). One person, direct them, keep best 3.</p><label class='done'><input type='checkbox' data-check='plan-4'> Done</label></div><div class='card'><h4>Days 16–18</h4><p>Low light and flash (Sessions 4 + 10). Indoor, bounce if you can.</p><label class='done'><input type='checkbox' data-check='plan-5'> Done</label></div><div class='card'><h4>Days 19–21</h4><p>Kids, pets, or street motion (Session 3). Freeze it, then blur it on purpose.</p><label class='done'><input type='checkbox' data-check='plan-6'> Done</label></div><div class='card'><h4>Days 22–24</h4><p>Mini event (Session 11). Cover a gathering, deliver best 10.</p><label class='done'><input type='checkbox' data-check='plan-7'> Done</label></div><div class='card'><h4>Days 25–27</h4><p>Video clips (Session 12). Short, steady, close, good sound.</p><label class='done'><input type='checkbox' data-check='plan-8'> Done</label></div><div class='card'><h4>Days 28–30</h4><p>Edit, back up, review mistakes (Sessions 13–14). Pick your best 10 of the month.</p><label class='done'><input type='checkbox' data-check='plan-9'> Done</label></div></div>
+<h3>Common mistakes and fixes</h3><div class="grid"><div class='card'><h4>Blurry photo</h4><p><strong>Cause:</strong> Shutter too slow or focus missed</p><p><strong>Fix:</strong> Faster shutter (1/250+ for people), continuous focus for movement</p></div><div class='card'><h4>Too dark</h4><p><strong>Cause:</strong> Not enough light reaching the sensor</p><p><strong>Fix:</strong> Open aperture, slow shutter a little, or raise ISO</p></div><div class='card'><h4>Too bright, white faces</h4><p><strong>Cause:</strong> Camera fooled by dark background</p><p><strong>Fix:</strong> Exposure compensation −1</p></div><div class='card'><h4>Grainy</h4><p><strong>Cause:</strong> ISO high because light was low</p><p><strong>Fix:</strong> Add light or flash; or accept grain over blur</p></div><div class='card'><h4>Background too sharp</h4><p><strong>Cause:</strong> F-number too high / subject too close to background</p><p><strong>Fix:</strong> Lower f-number, move subject away from background</p></div><div class='card'><h4>Group not all sharp</h4><p><strong>Cause:</strong> Depth of field too shallow</p><p><strong>Fix:</strong> f/5.6–f/8, focus on a middle person</p></div><div class='card'><h4>Orange or blue skin</h4><p><strong>Cause:</strong> White balance wrong for the light</p><p><strong>Fix:</strong> Set white balance to match (daylight, shade, tungsten) or fix in edit</p></div><div class='card'><h4>Subject sharp, eyes soft</h4><p><strong>Cause:</strong> Focus landed on nose/ear</p><p><strong>Fix:</strong> Eye AF on; focus point on the nearest eye</p></div></div></section>
+</main>
+<footer>Photography Lessons — free to share with anyone learning. Built by Derick / SIM.</footer>
+<script>
+var AP=["f/32","f/22","f/16","f/11","f/8","f/5.6","f/4","f/2.8","f/2","f/1.4"];
+var SH=["1/1000","1/500","1/250","1/125","1/60","1/30","1/15","1/8","1/4","1/2"];
+var ISO=[50,100,200,400,800,1600,3200,6400,12800,25600];
+function sim(){
+ var a=+document.getElementById('ap').value,s=+document.getElementById('sh').value,i=+document.getElementById('iso').value;
+ document.getElementById('apVal').textContent=AP[a];
+ document.getElementById('shVal').textContent=SH[s]+' sec';
+ document.getElementById('isoVal').textContent='ISO '+ISO[i];
+ document.getElementById('bg').style.filter='blur('+(a*a*0.14)+'px)';
+ var r=document.getElementById('runner');
+ r.style.filter='blur('+(s*s*0.09)+'px)'; r.style.transform='translateX('+(s*3)+'px)';
+ document.getElementById('grain').style.opacity=Math.max(0,(i-2))*0.11;
+ var stops=(a-5)+(s-4)+(i-1);
+ document.getElementById('bright').style.opacity=stops<0?Math.min(.75,-stops*.13):0;
+ document.getElementById('bright').style.background=stops>0?'#fff':'#000';
+ if(stops>0)document.getElementById('bright').style.opacity=Math.min(.7,stops*.12);
+ document.getElementById('needle').style.left=(50+Math.max(-48,Math.min(48,stops*8)))+'%';
+ document.getElementById('readout').textContent=AP[a]+'  ·  '+SH[s]+'  ·  ISO '+ISO[i];
+ document.getElementById('hint').textContent=stops===0?'Balanced exposure for this scene.':(stops<0?'Too dark by about '+(-stops)+' stop(s). Open aperture, slow shutter, or raise ISO.':'Too bright by about '+stops+' stop(s). Close aperture, speed up shutter, or lower ISO.');
+}
+['ap','sh','iso'].forEach(function(id){document.getElementById(id).addEventListener('input',sim)});sim();
+
+var slow=false;
+document.getElementById('motionBtn').addEventListener('click',function(){
+ slow=!slow;document.getElementById('motionDemo').classList.toggle('blur',slow);
+ document.getElementById('motionLabel').textContent=slow?'Slow shutter 1/30: motion blur.':'Fast shutter 1/1000: frozen sharp.';
+ this.textContent=slow?'Show fast shutter':'Show slow shutter';
+});
+
+var player=new Audio(),current=null;
+document.querySelectorAll('[data-audio]').forEach(function(btn){
+ btn.addEventListener('click',function(){
+  var id=btn.getAttribute('data-audio');
+  if(current===id&&!player.paused){player.pause();btn.textContent='Play voice lesson';return;}
+  document.querySelectorAll('[data-audio]').forEach(function(b){b.textContent=b.getAttribute('data-audio')==='intro'?'Play intro voice lesson':'Play voice lesson'});
+  btn.textContent='Loading...';
+  function play(){player.src=window.__AUDIO[id];player.play();current=id;btn.textContent='Pause';}
+  if(window.__AUDIO&&window.__AUDIO[id]){play();}
+  else{var sc=document.createElement('script');sc.src='audio/'+id+'.js';sc.onload=play;
+   sc.onerror=function(){btn.textContent='Audio failed to load'};document.head.appendChild(sc);}
+  player.onended=function(){btn.textContent=id==='intro'?'Play intro voice lesson':'Play voice lesson';current=null;};
+ });
+});
+
+function progress(){
+ var boxes=document.querySelectorAll('#sessions [data-check]'),done=0;
+ boxes.forEach(function(b){if(b.checked)done++});
+ document.getElementById('progress').textContent=done+' of '+boxes.length+' sessions done';
+}
+document.querySelectorAll('[data-check]').forEach(function(b){
+ var k='photo-lessons-'+b.getAttribute('data-check');
+ try{b.checked=localStorage.getItem(k)==='1';}catch(e){}
+ b.addEventListener('change',function(){try{localStorage.setItem(k,b.checked?'1':'0')}catch(e){}progress();});
+});progress();
+</script></body></html>
