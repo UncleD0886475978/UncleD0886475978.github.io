@@ -423,6 +423,8 @@ footer .tagline{color:var(--lime);letter-spacing:.14em;text-transform:uppercase;
 <script>
 // PIPELINE CONFIG: replace placeholder with real number at launch (digits only, with country code)
 const QUOTE_SMS_NUMBER = '10000000000';
+// PAYMENT PIPELINE: paste Stripe Payment Link here at launch (after LLC/EIN)
+const PAYMENT_LINK = '';
 document.addEventListener('DOMContentLoaded', function(){
   var form=document.querySelector('form'); if(!form) return;
   var btn=document.createElement('button');
@@ -440,6 +442,14 @@ document.addEventListener('DOMContentLoaded', function(){
   note.textContent='Prefer texting? Tap Text My Quote Request — it opens your messages app with the quote filled in.';
   note.style.cssText='margin-top:10px;font-size:.9rem;opacity:.85';
   form.appendChild(note);
+  var pay=document.createElement('button');
+  pay.type='button'; pay.textContent='Pay for Your Cleaning';
+  pay.style.cssText='width:100%;margin-top:12px;padding:14px;border-radius:10px;border:none;background:#2ee66b;color:#04140a;font-weight:800;font-size:1rem';
+  pay.onclick=function(){
+    if(PAYMENT_LINK){ window.location.href=PAYMENT_LINK; }
+    else { alert('Online payment opens at launch. Book your quote above and we will confirm payment with you.'); }
+  };
+  form.appendChild(pay);
 });
 </script>
 </body>
