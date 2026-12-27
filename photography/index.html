@@ -1,27 +1,27 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Photography Lessons — Canon, Nikon, Sony settings and sessions</title>
 <meta name="description" content="Free plain-language photography lessons: exposure triangle simulator, 14 sessions with voice tutorials, Canon Nikon Sony settings, scene cheat sheet.">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1c1a26;background:#f5f5fa;line-height:1.55}
-header{background:#14122b;color:#f0eefc;padding:28px 18px}header h1{margin:0 0 6px;font-size:28px}header p{margin:0;opacity:.85;max-width:720px}
-nav{position:sticky;top:0;background:#fff;border-bottom:1px solid #e0ddf0;display:flex;gap:4px;overflow-x:auto;padding:8px}
-nav a{color:#1c1a26;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:999px;white-space:nowrap}nav a:hover{background:#efedf8}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+header{background:var(--header-bg);color:#f0eefc;padding:28px 18px}header h1{margin:0 0 6px;font-size:28px}header p{margin:0;opacity:.85;max-width:720px}
+nav{position:sticky;top:0;background:var(--nav-bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:8px 12px;border-radius:999px;white-space:nowrap}nav a:hover{background:var(--brand-bg)}
 main{max-width:860px;margin:0 auto;padding:18px 14px 60px}section{margin:34px 0}h2{font-size:23px;margin:0 0 8px}h3{margin:4px 0}
-.session,.card{background:#fff;border:1px solid #e0ddf0;border-radius:14px;padding:16px;margin:14px 0}
-.snum{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6b5ce7}
-.shead p{margin:2px 0 8px;color:#555}
-.play{background:#6b5ce7;color:#fff;border:0;border-radius:999px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer;min-height:48px}
+.session,.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.snum{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.shead p{margin:2px 0 8px;color:var(--muted)}
+.play{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer;min-height:48px}
 .play:active{transform:scale(.98)}
-.brands{display:grid;gap:8px;margin:12px 0}.brand{background:#f5f5fa;border-radius:10px;padding:10px 12px}.brand strong{display:block}
-.drill{background:#fff8e6;border:1px solid #f0dfae;border-radius:10px;padding:10px 12px}
+.brands{display:grid;gap:8px;margin:12px 0}.brand{background:var(--brand-bg);border-radius:10px;padding:10px 12px}.brand strong{display:block}
+.drill{background:var(--drill-bg);border:1px solid var(--drill-line);border-radius:10px;padding:10px 12px}
 .done{display:flex;gap:10px;align-items:flex-start;padding:10px 0;cursor:pointer}.done input{width:22px;height:22px;flex:none}
 .grid{display:grid;gap:12px}@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}.brands{grid-template-columns:1fr 1fr 1fr}}
 .set{font-weight:800;font-size:17px}
-table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
-th,td{padding:10px;border-bottom:1px solid #eee;text-align:left;font-size:14px}th{background:#14122b;color:#fff}
-.tablewrap{overflow-x:auto;border:1px solid #e0ddf0;border-radius:12px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}th{background:var(--header-bg);color:#fff}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
 .sim{background:#14122b;color:#f0eefc;border-radius:16px;padding:16px}
 .stage{position:relative;height:230px;border-radius:12px;overflow:hidden;background:linear-gradient(#9fd0ff,#e8f4ff 55%,#7fae6a 56%)}
 .bg{position:absolute;inset:0;transition:filter .25s}
@@ -40,23 +40,33 @@ th,td{padding:10px;border-bottom:1px solid #eee;text-align:left;font-size:14px}t
 .meter i{position:absolute;top:-3px;width:6px;height:18px;background:#ffd94d;border-radius:3px;left:50%}
 .readout{font-weight:800;font-size:18px}.hint{opacity:.85}
 .demos{display:grid;gap:12px}@media(min-width:640px){.demos{grid-template-columns:1fr 1fr 1fr}}
-.demo{background:#fff;border:1px solid #e0ddf0;border-radius:14px;padding:14px;text-align:center}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
 .aperture{width:110px;height:110px;border-radius:50%;background:#14122b;margin:10px auto;display:flex;align-items:center;justify-content:center}
 .aperture i{display:block;border-radius:50%;background:#ffd94d;animation:ap 3.2s ease-in-out infinite alternate}
 @keyframes ap{from{width:14px;height:14px}to{width:92px;height:92px}}
 .motion{height:110px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.motion span{font-weight:800;background:#6b5ce7;color:#fff;padding:8px 14px;border-radius:999px;animation:run 1.1s linear infinite alternate}
+.motion span{font-weight:800;background:var(--accent);color:#fff;padding:8px 14px;border-radius:999px;animation:run 1.1s linear infinite alternate}
 @keyframes run{from{transform:translateX(-46px)}to{transform:translateX(46px)}}
 .motion.blur span{filter:blur(4px);animation-duration:.45s}
 .noise{height:110px;border-radius:10px;background:linear-gradient(#8fb7dd,#46617c);position:relative;overflow:hidden;margin:10px 0}
 .noise i{position:absolute;inset:0;background-image:repeating-conic-gradient(#000 0 .0001%,#fff .0002% .0003%);background-size:3px 3px;mix-blend-mode:overlay;animation:gr 1s steps(4) infinite}
 @keyframes gr{0%{opacity:.05}50%{opacity:.85}100%{opacity:.05}}
-.small{font-size:14px;color:#555}footer{padding:24px 18px;color:#555;text-align:center}
+.small{font-size:14px;color:var(--muted)}footer{padding:24px 18px;color:var(--muted);text-align:center}
 .progress{font-weight:800}
+
+:root,html[data-theme="dark"]{--bg:#0d0d12;--ink:#f2f0fa;--card:#17171f;--line:#2b2b38;--muted:#b8b4cc;--accent:#8b7cf0;--header-bg:#050508;--nav-bg:#121218;--brand-bg:#1e1e28;--drill-bg:#241f10;--drill-line:#574a1e}
+html[data-theme="light"]{--bg:#f5f5fa;--ink:#1c1a26;--card:#ffffff;--line:#e0ddf0;--muted:#555555;--accent:#6b5ce7;--header-bg:#14122b;--nav-bg:#ffffff;--brand-bg:#f5f5fa;--drill-bg:#fff8e6;--drill-line:#f0dfae}
+html[data-theme="emerald"]{--bg:#06120d;--ink:#e9f7ef;--card:#0d2018;--line:#1e4030;--muted:#a9cbb8;--accent:#2fbf71;--header-bg:#030a07;--nav-bg:#0a1a12;--brand-bg:#122a1e;--drill-bg:#14240f;--drill-line:#3d571e}
+html[data-theme="gold"]{--bg:#141005;--ink:#faf3e3;--card:#211a0c;--line:#42351a;--muted:#d3c29a;--accent:#d9a521;--header-bg:#0a0702;--nav-bg:#1a1408;--brand-bg:#2a2110;--drill-bg:#2a2110;--drill-line:#574a1e}
+html[data-theme="blue"]{--bg:#060d1a;--ink:#e8f1fc;--card:#0d1a2e;--line:#1e3554;--muted:#a9c2dd;--accent:#3d8bfd;--header-bg:#030812;--nav-bg:#0a1626;--brand-bg:#12243c;--drill-bg:#10233a;--drill-line:#2a4a73}
+.themes{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.themes span{font-weight:700}
+.themes button{min-height:48px;padding:10px 16px;border-radius:999px;border:2px solid rgba(255,255,255,.35);background:transparent;color:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.themes button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 </style></head><body>
 <header><h1>Photography Lessons</h1>
 <p>Free, plain-language lessons for Canon, Nikon, and Sony cameras. Learn the settings, listen to each session, do the drill. Built by Derick / SIM.</p>
-<p style="margin-top:12px"><button class="play" data-audio="intro">Play intro voice lesson</button></p></header>
+<p style="margin-top:12px"><button class="play" data-audio="intro">Play intro voice lesson</button></p><div class="themes" role="group" aria-label="Page colors"><span>Colors:</span><button type="button" data-theme-pick="dark">Dark</button><button type="button" data-theme-pick="light">Light</button><button type="button" data-theme-pick="emerald">Emerald</button><button type="button" data-theme-pick="gold">Gold</button><button type="button" data-theme-pick="blue">Blue</button></div></header>
 <nav><a href="#simulator">Simulator</a><a href="#demos">Short clips</a><a href="#t6">Your Rebel T6</a><a href="#sessions">Sessions</a><a href="#brands">Brands</a><a href="#scenes">Scenes</a><a href="#practice">Practice</a></nav>
 <main>
 <section id="simulator"><h2>Exposure simulator</h2>
@@ -295,4 +305,4 @@ document.querySelectorAll('[data-check]').forEach(function(b){
  try{b.checked=localStorage.getItem(k)==='1';}catch(e){}
  b.addEventListener('change',function(){try{localStorage.setItem(k,b.checked?'1':'0')}catch(e){}progress();});
 });progress();
-</script></body></html>
+</script><script>(function(){var k="photo-lessons-theme";function apply(t){document.documentElement.setAttribute("data-theme",t);document.querySelectorAll("[data-theme-pick]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-theme-pick")===t?"true":"false")})}var saved=null;try{saved=localStorage.getItem(k)}catch(e){}apply(saved||"dark");document.querySelectorAll("[data-theme-pick]").forEach(function(b){b.addEventListener("click",function(){var t=b.getAttribute("data-theme-pick");apply(t);try{localStorage.setItem(k,t)}catch(e){}})})})();</script></body></html>
